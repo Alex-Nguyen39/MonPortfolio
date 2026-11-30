@@ -2,23 +2,26 @@
 
 Site en ligne : https://alex-nguyen39.github.io/MonPortfolio/
 
+Thème sombre / clair et version française / anglaise (boutons en haut à droite).
+
 ## Organisation des fichiers
 
 ```
 MonPortfolio/
-├── index.html                  Page unique du site
+├── index.html                  Structure de la page (textes fixes en data-i18n)
 ├── src/
 │   ├── css/
-│   │   └── style.css           Thème bleu foncé, animations, cartes
+│   │   └── style.css           Thèmes sombre/clair (variables), cartes, animations
 │   └── js/
-│       ├── data.js             ← CONTENU : projets et certifications
-│       ├── sections.js         Génère les cartes Projets / Certifications
-│       ├── background.js       Fond animé « réseau neuronal » (Canvas)
-│       └── main.js             Preloader, texte animé, menu, curseur, scroll
+│       ├── i18n.js             Traductions FR/EN des textes fixes + bouton EN/FR
+│       ├── data.js             ← CONTENU : compétences, expériences, formation,
+│       │                         projets, certifications, centres d'intérêt
+│       ├── sections.js         Génère les cartes à partir de data.js
+│       └── main.js             Thème, texte animé, menu, défilement, curseur
 ├── images/
 │   ├── profile.jpg             Photo de profil
 │   ├── logo.png, favicon.png   Logo « AN » (icône de l'onglet)
-│   ├── apple-touch-icon.png
+│   ├── logos/                  Logos des écoles, entreprises et associations
 │   ├── projects/               Images des projets
 │   └── certifications/         Aperçus des certificats (JPG)
 └── documents/
@@ -26,19 +29,27 @@ MonPortfolio/
     └── certifications/         Certificats originaux (PDF)
 ```
 
-## Ajouter un projet
+## Modifier le contenu
 
-1. (Optionnel) Mettre une image dans `images/projects/` (format 16:9 conseillé).
-2. Ouvrir `src/js/data.js`, copier un bloc `{ ... }` de la liste `PROJECTS` et le modifier.
-   Sans image, laisser `image: ''` : une couverture bleue avec l'icône `icon` est générée.
-3. `categories` sert aux filtres : `web`, `reseaux`, `cyber`, `logiciel`.
+Tout se passe dans `src/js/data.js`. Chaque texte s'écrit en deux langues :
 
-## Ajouter une certification
+```js
+title: { fr: 'Technicien informatique (stage)', en: 'IT Technician (internship)' },
+```
 
-1. Mettre le PDF dans `documents/certifications/` et une image (capture de la 1re page) dans `images/certifications/`.
-2. Ajouter un bloc dans la liste `CERTIFICATIONS` de `src/js/data.js`.
+- **Projet** : copier un bloc de `PROJECTS`. Image facultative dans `images/projects/` (sinon `image: ''`).
+  Filtres : `web`, `reseaux`, `cyber`, `logiciel`.
+- **Certification** : PDF dans `documents/certifications/`, aperçu dans `images/certifications/`,
+  puis un bloc dans `CERTIFICATIONS`. Filtres : `cyber`, `ia`, `reseaux`, `dev`.
+- **Expérience / formation** : un bloc dans `EXPERIENCES` ou `EDUCATION`.
+  Logo : mettre l'image dans `images/logos/` et renseigner `logo`.
+  Sans logo, `logo: ''` et `initials: 'AB'` affichent les initiales.
+- **Centre d'intérêt** : un bloc dans `INTERESTS` (icône Font Awesome ou logo).
+- **Textes fixes** (titres, boutons, accroche) : `src/js/i18n.js`.
+
+Les filtres sans aucun élément sont masqués automatiquement.
 
 ## Après une modification
 
-Dans `index.html`, augmenter le numéro `?v=2` (→ `?v=3`, etc.) sur les liens CSS et JS.
-Sinon, les visiteurs peuvent garder l'ancienne version en cache.
+Dans `index.html`, augmenter le numéro `?v=3` (→ `?v=4`, etc.) sur les liens CSS et JS,
+sinon les visiteurs peuvent garder l'ancienne version en cache.

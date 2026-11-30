@@ -1,18 +1,29 @@
 <!DOCTYPE html>
-<html lang="fr" class="scroll-smooth">
+<html lang="fr" data-theme="dark">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Portfolio - Alex NGUYEN | Étudiant Ingénieur Info & Réseaux</title>
     <meta name="description" content="Portfolio d'Alex NGUYEN, étudiant ingénieur en informatique et réseaux à l'ESAIP. Recherche d'un stage de 2 mois en Europe (juin - août 2027).">
+    <!-- Applique le thème et la langue mémorisés avant l'affichage (évite un flash) -->
+    <script>
+        (function () {
+            try {
+                var theme = localStorage.getItem('theme');
+                var lang = localStorage.getItem('lang');
+                if (theme === 'light' || theme === 'dark') document.documentElement.dataset.theme = theme;
+                if (lang === 'fr' || lang === 'en') document.documentElement.lang = lang;
+            } catch (e) { /* stockage indisponible */ }
+        })();
+    </script>
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <!-- ?v=... force le navigateur à recharger les fichiers après une mise à jour : change le numéro à chaque modification -->
-    <link rel="icon" type="image/png" href="images/favicon.png?v=2">
-    <link rel="apple-touch-icon" href="images/apple-touch-icon.png?v=2">
-    <link rel="stylesheet" href="src/css/style.css?v=2">
+    <!-- ?v=... force le navigateur à recharger les fichiers après une mise à jour : augmente le numéro à chaque modification -->
+    <link rel="icon" type="image/png" href="images/favicon.png?v=3">
+    <link rel="apple-touch-icon" href="images/apple-touch-icon.png?v=3">
+    <link rel="stylesheet" href="src/css/style.css?v=3">
 </head>
-<body class="font-sans antialiased selection:bg-blue-600 selection:text-white">
+<body class="font-sans antialiased">
 
     <div id="preloader">
         <div class="cyber-loader"></div>
@@ -22,379 +33,218 @@
     <div class="cursor-dot"></div>
     <div class="cursor-outline"></div>
 
-    <!-- Fond animé : aurores bleues + grille + réseau neuronal interactif -->
-    <div class="tech-bg" aria-hidden="true">
-        <div class="aurora aurora-1"></div>
-        <div class="aurora aurora-2"></div>
-        <div class="aurora aurora-3"></div>
-        <div class="tech-grid"></div>
-        <canvas id="network-canvas"></canvas>
-    </div>
+    <!-- Fond : noir (ou blanc) avec un léger dégradé bleu foncé -->
+    <div class="page-bg" aria-hidden="true"></div>
 
-    <nav class="fixed top-0 left-0 w-full bg-[#050a18]/85 backdrop-blur-md shadow-lg z-[50] border-b border-blue-900/40">
+    <!-- ===================== NAVIGATION ===================== -->
+    <nav class="site-nav">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex justify-between h-16 items-center">
-                <a href="#home" class="flex-shrink-0 flex items-center gap-3 text-xl font-bold font-mono text-blue-400 hover-trigger js-scrollTo">
-                    <img src="images/favicon.png?v=2" alt="" width="32" height="32" class="w-8 h-8 rounded-md shadow-[0_0_12px_rgba(37,99,235,0.5)]">
-                    &lt;Alex.N /&gt;
+            <div class="flex justify-between h-16 items-center gap-4">
+                <a href="#home" class="brand flex-shrink-0 flex items-center gap-3 text-lg font-bold font-mono hover-trigger js-scrollTo">
+                    <img src="images/favicon.png?v=3" alt="" width="32" height="32" class="w-8 h-8 rounded-md">
+                    <span>&lt;Alex.N /&gt;</span>
                 </a>
 
-                <div class="hidden lg:flex items-center flex-grow justify-end space-x-4 xl:space-x-6">
-                    <a href="#home" class="nav-link px-3 py-2 text-sm font-medium hover:text-blue-400 transition hover-trigger js-scrollTo">Accueil</a>
-                    <a href="#skills" class="nav-link px-3 py-2 text-sm font-medium hover:text-blue-400 transition hover-trigger js-scrollTo">Compétences</a>
-                    <a href="#experience" class="nav-link px-3 py-2 text-sm font-medium hover:text-blue-400 transition hover-trigger js-scrollTo">Expériences</a>
-                    <a href="#projects" class="nav-link px-3 py-2 text-sm font-medium hover:text-blue-400 transition hover-trigger js-scrollTo">Projets</a>
-                    <a href="#formation" class="nav-link px-3 py-2 text-sm font-medium hover:text-blue-400 transition hover-trigger js-scrollTo">Formation</a>
-                    <a href="#certifications" class="nav-link px-3 py-2 text-sm font-medium hover:text-blue-400 transition hover-trigger js-scrollTo">Certifications</a>
-                    <a href="#contact" class="nav-link px-3 py-2 text-sm font-medium hover:text-blue-400 transition hover-trigger js-scrollTo">Contact</a>
+                <div class="hidden xl:flex items-center gap-1">
+                    <a href="#home" class="nav-link js-scrollTo" data-i18n="nav.home">Accueil</a>
+                    <a href="#skills" class="nav-link js-scrollTo" data-i18n="nav.skills">Compétences</a>
+                    <a href="#experience" class="nav-link js-scrollTo" data-i18n="nav.experience">Expériences</a>
+                    <a href="#projects" class="nav-link js-scrollTo" data-i18n="nav.projects">Projets</a>
+                    <a href="#formation" class="nav-link js-scrollTo" data-i18n="nav.education">Formation</a>
+                    <a href="#certifications" class="nav-link js-scrollTo" data-i18n="nav.certifications">Certifications</a>
+                    <a href="#interests" class="nav-link js-scrollTo" data-i18n="nav.interests">Intérêts</a>
+                    <a href="#contact" class="nav-link js-scrollTo" data-i18n="nav.contact">Contact</a>
                 </div>
 
-                <div class="lg:hidden">
-                    <button id="menu-btn" aria-label="Ouvrir le menu" class="text-blue-400 hover:text-white focus:outline-none transition-transform duration-300 hover-trigger">
-                        <i class="fas fa-bars text-2xl"></i>
+                <div class="flex items-center gap-2">
+                    <button type="button" class="icon-btn js-theme-toggle hover-trigger" aria-label="Passer en thème clair" title="Passer en thème clair"><i class="fas fa-sun" aria-hidden="true"></i></button>
+                    <button type="button" class="icon-btn js-lang-toggle hover-trigger" data-i18n-aria="lang.switch" aria-label="Switch to English" title="Switch to English">
+                        <i class="fas fa-language" aria-hidden="true"></i><span data-i18n="lang.button">EN</span>
+                    </button>
+                    <button type="button" id="menu-btn" class="icon-btn xl:hidden hover-trigger" aria-expanded="false" aria-controls="mobile-menu" data-i18n-aria="nav.menu" aria-label="Ouvrir le menu">
+                        <i class="fas fa-bars text-2xl" aria-hidden="true"></i>
                     </button>
                 </div>
             </div>
         </div>
-        <div class="absolute bottom-0 left-0 w-full h-[3px] bg-blue-900/40">
-            <div id="scroll-progress" class="h-full bg-blue-600 shadow-[0_0_10px_#2563eb] w-0 transition-none ease-out" style="will-change: width"></div>
+        <div class="absolute bottom-0 left-0 w-full h-[2px]">
+            <div id="scroll-progress" class="h-full w-0" style="will-change: width"></div>
         </div>
     </nav>
 
-    <div id="mobile-menu" class="fixed inset-0 bg-[#050a18]/95 backdrop-blur-xl z-40 opacity-0 invisible transition-all duration-300 ease-in-out flex flex-col justify-center items-center space-y-8 text-xl">
-        <a href="#home" class="text-white hover:text-blue-400 mobile-link js-scrollTo">Accueil</a>
-        <a href="#skills" class="text-white hover:text-blue-400 mobile-link js-scrollTo">Compétences</a>
-        <a href="#experience" class="text-white hover:text-blue-400 mobile-link js-scrollTo">Expériences</a>
-        <a href="#projects" class="text-white hover:text-blue-400 mobile-link js-scrollTo">Projets</a>
-        <a href="#formation" class="text-white hover:text-blue-400 mobile-link js-scrollTo">Formation</a>
-        <a href="#certifications" class="text-white hover:text-blue-400 mobile-link js-scrollTo">Certifications</a>
-        <a href="#contact" class="text-white hover:text-blue-400 mobile-link js-scrollTo">Contact</a>
+    <div id="mobile-menu">
+        <a href="#home" class="js-scrollTo" data-i18n="nav.home">Accueil</a>
+        <a href="#skills" class="js-scrollTo" data-i18n="nav.skills">Compétences</a>
+        <a href="#experience" class="js-scrollTo" data-i18n="nav.experience">Expériences</a>
+        <a href="#projects" class="js-scrollTo" data-i18n="nav.projects">Projets</a>
+        <a href="#formation" class="js-scrollTo" data-i18n="nav.education">Formation</a>
+        <a href="#certifications" class="js-scrollTo" data-i18n="nav.certifications">Certifications</a>
+        <a href="#interests" class="js-scrollTo" data-i18n="nav.interests">Intérêts</a>
+        <a href="#contact" class="js-scrollTo" data-i18n="nav.contact">Contact</a>
     </div>
 
+    <!-- ===================== ACCUEIL ===================== -->
     <section id="home" class="pt-32 pb-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto min-h-screen flex items-center">
-        <div class="flex flex-col md:flex-row items-center justify-between w-full">
-            <div class="md:w-1/2 mb-12 md:mb-0 text-center md:text-left reveal-on-scroll">
-                <div class="inline-block px-3 py-1 mb-4 text-xs font-semibold tracking-wider text-blue-300 uppercase bg-blue-900/30 rounded-full border border-blue-500/30">
-                    Recherche stage 2 mois · 14 juin – 8 août 2027
-                </div>
-                <h1 class="text-4xl md:text-5xl lg:text-7xl font-bold mb-6 leading-tight">
-                    Salut, je suis <br> <span class="gradient-text">Alex NGUYEN</span>
+        <div class="flex flex-col md:flex-row items-center justify-between w-full gap-12">
+            <div class="md:w-1/2 text-center md:text-left reveal-on-scroll">
+                <span class="pill mb-5" data-i18n="hero.badge">Recherche stage 2 mois · 14 juin – 8 août 2027</span>
+                <h1 class="text-4xl md:text-5xl lg:text-6xl font-extrabold mb-6 leading-tight tracking-tight">
+                    <span data-i18n="hero.hello">Salut, je suis</span><br><span class="gradient-text">Alex NGUYEN</span>
                 </h1>
-                <h2 class="text-xl md:text-2xl text-gray-300 mb-6 font-mono min-h-[64px]">
-                    <span class="text-blue-500">></span> <span id="typing-text" class="typing-cursor"></span>
-                </h2>
-                <p class="text-gray-400 mb-6 text-lg max-w-lg mx-auto md:mx-0 leading-relaxed">
-                    Étudiant en 3e année de cycle ingénieur à l'<strong class="text-white">ESAIP</strong> (Informatique &amp; Réseaux). Curieux, rigoureux et polyvalent, avec de l'expérience en <strong class="text-white">maintenance informatique</strong>, <strong class="text-white">montage en atelier</strong> et <strong class="text-white">logistique</strong>. Je recherche un stage de 2 mois en Europe.
+                <p class="text-lg md:text-xl mb-6 font-mono min-h-[56px]">
+                    <span class="accent">&gt;</span> <span id="typing-text" class="typing-cursor"></span>
                 </p>
-                <div class="flex flex-col sm:flex-row gap-4 justify-center md:justify-start">
-                    <a href="#contact" class="bg-blue-700 text-white px-8 py-3 rounded-lg font-bold hover:bg-blue-600 transition duration-300 hover-trigger js-scrollTo shadow-[0_0_20px_rgba(37,99,235,0.35)]">Me Contacter</a>
-                    <a href="documents/CV-Alex-NGUYEN-Stage-2027.pdf" target="_blank" class="border border-blue-600 text-blue-300 px-8 py-3 rounded-lg font-bold hover:bg-blue-900/30 transition duration-300 hover-trigger flex items-center justify-center gap-2"><i class="fas fa-download"></i> Mon CV</a>
+                <p class="muted mb-8 text-lg max-w-lg mx-auto md:mx-0 leading-relaxed" data-i18n-html="hero.intro">
+                    Étudiant en 3e année de cycle ingénieur à l'<strong>ESAIP</strong> (Informatique &amp; Réseaux). Curieux, rigoureux et polyvalent, avec de l'expérience en <strong>maintenance informatique</strong>, <strong>montage en atelier</strong> et <strong>logistique</strong>. Je recherche un stage de 2 mois en Europe.
+                </p>
+                <div class="flex flex-col sm:flex-row gap-3 justify-center md:justify-start">
+                    <a href="#contact" class="btn btn-lg btn-primary hover-trigger js-scrollTo" data-i18n="hero.contact">Me contacter</a>
+                    <a href="documents/CV-Alex-NGUYEN-Stage-2027.pdf" target="_blank" rel="noopener" class="btn btn-lg btn-ghost hover-trigger">
+                        <i class="fas fa-download" aria-hidden="true"></i> <span data-i18n="hero.cv">Mon CV</span>
+                    </a>
                 </div>
             </div>
 
             <div class="md:w-1/2 flex justify-center relative reveal-on-scroll stagger-2">
-                <div class="absolute w-72 h-72 bg-blue-600/25 rounded-full blur-3xl -z-10 animate-pulse"></div>
+                <div class="hero-glow absolute w-80 h-80 rounded-full blur-2xl -z-10"></div>
                 <div class="relative w-64 h-64 md:w-80 md:h-80">
-                    <div class="absolute inset-0 border-2 border-dashed border-blue-500/50 rounded-full animate-[spin_10s_linear_infinite]"></div>
-                    <div class="w-full h-full rounded-full bg-gray-900 border-4 border-blue-600 flex items-center justify-center overflow-hidden floating shadow-2xl hover-trigger">
-                        <img src="images/profile.jpg" alt="Alex NGUYEN" class="w-full h-full object-cover opacity-90 hover:opacity-100 transition duration-500">
+                    <div class="hero-photo w-full h-full rounded-full overflow-hidden">
+                        <img src="images/profile.jpg" alt="Alex NGUYEN" class="w-full h-full object-cover">
                     </div>
-                    <div class="absolute bottom-6 -left-12 bg-[#050a18]/80 backdrop-blur border border-blue-600 p-2 rounded-lg shadow-lg flex items-center gap-2 badge-animated" style="animation-delay: 1s;">
-                        <i class="fas fa-shield-alt text-xl text-blue-400"></i>
-                        <div><p class="text-xs text-gray-400">Certifié Cisco</p><p class="font-bold text-white text-sm">Cybersécurité</p></div>
+                    <div class="float-badge bottom-6 -left-10">
+                        <i class="fas fa-shield-halved" aria-hidden="true"></i>
+                        <div><small data-i18n="hero.badge1.small">Certifié Cisco</small><b data-i18n="hero.badge1.big">Cybersécurité</b></div>
                     </div>
-                    <div class="absolute top-4 -right-20 bg-[#050a18]/80 backdrop-blur border border-blue-600 p-2 rounded-lg shadow-lg flex items-center gap-2 badge-animated" style="animation-delay: 2s;">
-                        <i class="fas fa-code text-xl text-sky-300"></i>
-                        <div><p class="text-xs text-gray-400">Passion</p><p class="font-bold text-white text-sm">Développement Web</p></div>
+                    <div class="float-badge top-4 -right-16" style="animation-delay: 1.5s;">
+                        <i class="fas fa-code" aria-hidden="true"></i>
+                        <div><small data-i18n="hero.badge2.small">Passion</small><b data-i18n="hero.badge2.big">Développement Web</b></div>
                     </div>
                 </div>
             </div>
         </div>
     </section>
 
-    <section id="skills" class="py-20 bg-[#050a18]/40 border-t border-blue-900/30">
+    <!-- Les sections ci-dessous sont remplies depuis src/js/data.js -->
+
+    <!-- ===================== COMPÉTENCES ===================== -->
+    <section id="skills" class="section">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center mb-16 reveal-on-scroll">
-                <h2 class="text-3xl md:text-4xl font-bold text-white mb-4"><span class="text-blue-500">#</span> Mes Compétences</h2>
-                <div class="w-24 h-1 bg-gradient-to-r from-blue-600 to-transparent mx-auto rounded-full"></div>
+            <div class="text-center mb-14 reveal-on-scroll">
+                <h2 class="section-title"><span class="hash">#</span> <span data-i18n="skills.title">Mes compétences</span></h2>
+                <div class="section-line"></div>
             </div>
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
-                <div class="bg-gray-900/50 backdrop-blur p-8 rounded-2xl border border-gray-800 card-hover group flex flex-col h-full hover-trigger reveal-on-scroll stagger-1">
-                    <div class="bg-sky-900/20 w-16 h-16 rounded-2xl flex items-center justify-center mb-6 border border-sky-500/30"><i class="fas fa-code text-sky-300 text-3xl"></i></div>
-                    <h3 class="text-xl font-bold text-white mb-4">Développement & Web</h3>
-                    <div class="flex flex-col gap-3 flex-grow text-gray-300 text-sm">
-                        <p><strong class="text-sky-300">Langages :</strong> C/C++, Python (automatisation, scripting), Java, SQL.</p>
-                        <p><strong class="text-sky-300">Full-Stack :</strong> HTML, CSS, JS, PHP, Bootstrap.</p>
-                        <p><strong class="text-sky-300">Méthodes :</strong> Modélisation UML, gestion de projet.</p>
-                    </div>
-                </div>
-                <div class="bg-gray-900/50 backdrop-blur p-8 rounded-2xl border border-gray-800 card-hover group flex flex-col h-full hover-trigger reveal-on-scroll stagger-2">
-                    <div class="bg-blue-900/30 w-16 h-16 rounded-2xl flex items-center justify-center mb-6 border border-blue-500/30"><i class="fas fa-network-wired text-blue-400 text-3xl"></i></div>
-                    <h3 class="text-xl font-bold text-white mb-4">Réseaux & Infrastructure</h3>
-                    <div class="flex flex-col gap-3 flex-grow text-gray-300 text-sm">
-                        <p><strong class="text-blue-400">Réseaux :</strong> LAN/WAN, VLAN, VLSM, TCP/IP.</p>
-                        <p><strong class="text-blue-400">Services :</strong> DNS, DHCP, Active Directory.</p>
-                        <p><strong class="text-blue-400">DevOps :</strong> Docker, Git/GitHub, Bash/Cron, Oracle Cloud.</p>
-                        <p><strong class="text-blue-400">Virtualisation :</strong> VMware ESXi, Proxmox VE.</p>
-                    </div>
-                </div>
-                <div class="bg-gray-900/50 backdrop-blur p-8 rounded-2xl border border-gray-800 card-hover group flex flex-col h-full hover-trigger reveal-on-scroll stagger-3">
-                    <div class="bg-indigo-900/20 w-16 h-16 rounded-2xl flex items-center justify-center mb-6 border border-indigo-500/30"><i class="fas fa-tools text-indigo-300 text-3xl"></i></div>
-                    <h3 class="text-xl font-bold text-white mb-4">Maintenance & Sécurité</h3>
-                    <div class="flex flex-col gap-3 flex-grow text-gray-300 text-sm">
-                        <p><strong class="text-indigo-300">Hardware :</strong> Diagnostic de pannes, assemblage PC, montage de cartes électroniques.</p>
-                        <p><strong class="text-indigo-300">Système :</strong> Installation OS (Windows/Linux), pilotes, parc informatique.</p>
-                        <p><strong class="text-indigo-300">Cyber :</strong> Wireshark, Nmap, analyse de trafic.</p>
-                    </div>
-                </div>
-                <div class="bg-gray-900/50 backdrop-blur p-8 rounded-2xl border border-gray-800 card-hover group flex flex-col h-full hover-trigger reveal-on-scroll stagger-1">
-                    <div class="bg-cyan-900/20 w-16 h-16 rounded-2xl flex items-center justify-center mb-6 border border-cyan-500/30"><i class="fas fa-boxes-stacked text-cyan-300 text-3xl"></i></div>
-                    <h3 class="text-xl font-bold text-white mb-4">Logistique & Organisation</h3>
-                    <div class="flex flex-col gap-3 flex-grow text-gray-300 text-sm">
-                        <p><strong class="text-cyan-300">Logistique :</strong> Préparation des commandes, optimisation de l'espace de stockage.</p>
-                        <p><strong class="text-cyan-300">Flux :</strong> Coordination des flux de transport, respect des délais.</p>
-                        <p><strong class="text-cyan-300">Bureautique :</strong> Word, PowerPoint, Excel.</p>
-                    </div>
-                </div>
-            </div>
+            <div id="skills-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6"></div>
         </div>
     </section>
 
-    <section id="experience" class="py-20">
+    <!-- ===================== EXPÉRIENCES ===================== -->
+    <section id="experience" class="section">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center mb-16 reveal-on-scroll">
-                <h2 class="text-3xl md:text-4xl font-bold text-white mb-4">Expériences Professionnelles</h2>
-                <div class="w-24 h-1 bg-gradient-to-r from-blue-600 to-transparent mx-auto rounded-full"></div>
+            <div class="text-center mb-14 reveal-on-scroll">
+                <h2 class="section-title"><span class="hash">#</span> <span data-i18n="experience.title">Expériences professionnelles</span></h2>
+                <div class="section-line"></div>
             </div>
-
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
-                <div class="bg-[#050a18]/60 backdrop-blur rounded-xl overflow-hidden border border-orange-500/30 card-hover group hover-trigger reveal-on-scroll stagger-1">
-                    <div class="p-6 h-full flex flex-col">
-                        <div class="flex justify-between items-start mb-4 gap-2">
-                            <div>
-                                <h3 class="text-xl font-bold text-white">Agent Logistique (CDD)</h3>
-                                <p class="text-orange-400 text-sm mt-1">RTM (Régie des Transports Métropolitains) - Marseille</p>
-                            </div>
-                            <span class="text-xs border border-orange-500/50 px-2 py-1 rounded text-orange-300 whitespace-nowrap">Juil. – Août 2024</span>
-                        </div>
-                        <p class="text-gray-400 text-sm mb-4 flex-grow">
-                            Approvisionnement et organisation de l'espace de stockage. Priorisation des actions et coordination des flux de marchandises pour garantir la qualité et le respect des délais.
-                        </p>
-                        <div class="flex gap-2 mt-auto">
-                            <span class="text-xs text-gray-300 bg-gray-800 px-2 py-1 rounded border border-gray-700"><i class="fas fa-boxes-stacked mr-1"></i>Logistique</span>
-                            <span class="text-xs text-gray-300 bg-gray-800 px-2 py-1 rounded border border-gray-700">Organisation</span>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="bg-[#050a18]/60 backdrop-blur rounded-xl overflow-hidden border border-blue-500/30 card-hover group hover-trigger reveal-on-scroll stagger-2">
-                    <div class="p-6 h-full flex flex-col">
-                        <div class="flex justify-between items-start mb-4 gap-2">
-                            <div>
-                                <h3 class="text-xl font-bold text-white">Administrateur Systèmes et Réseaux (Stage)</h3>
-                                <p class="text-blue-400 text-sm mt-1">Lycée École Libre de Métiers - Marseille</p>
-                            </div>
-                            <span class="text-xs border border-blue-500/50 px-2 py-1 rounded text-blue-300 whitespace-nowrap">Mai – Juin 2024</span>
-                        </div>
-                        <p class="text-gray-400 text-sm mb-4 flex-grow">
-                            Administration et supervision d'un parc informatique (+30 postes, +3 serveurs). Gestion Active Directory et maintenance des systèmes et réseaux.
-                        </p>
-                        <div class="flex gap-2 mt-auto">
-                            <span class="text-xs text-gray-300 bg-gray-800 px-2 py-1 rounded border border-gray-700"><i class="fas fa-server mr-1"></i>Windows Server</span>
-                            <span class="text-xs text-gray-300 bg-gray-800 px-2 py-1 rounded border border-gray-700">Active Directory</span>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="bg-[#050a18]/60 backdrop-blur rounded-xl overflow-hidden border border-amber-500/30 card-hover group hover-trigger reveal-on-scroll stagger-1">
-                    <div class="p-6 h-full flex flex-col">
-                        <div class="flex justify-between items-start mb-4 gap-2">
-                            <div>
-                                <h3 class="text-xl font-bold text-white">Agent d'Accueil (CDD)</h3>
-                                <p class="text-amber-400 text-sm mt-1">RTM (Régie des Transports Métropolitains) - Marseille</p>
-                            </div>
-                            <span class="text-xs border border-amber-500/50 px-2 py-1 rounded text-amber-300 whitespace-nowrap">Juil. – Août 2023</span>
-                        </div>
-                        <p class="text-gray-400 text-sm mb-4 flex-grow">
-                            Accueil et assistance des clients avec professionnalisme. Organisation, rigueur et gestion du stress en environnement professionnel.
-                        </p>
-                        <div class="flex gap-2 mt-auto">
-                            <span class="text-xs text-gray-300 bg-gray-800 px-2 py-1 rounded border border-gray-700"><i class="fas fa-users mr-1"></i>Relation client</span>
-                            <span class="text-xs text-gray-300 bg-gray-800 px-2 py-1 rounded border border-gray-700">Soft Skills</span>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="bg-[#050a18]/60 backdrop-blur rounded-xl overflow-hidden border border-sky-500/30 card-hover group hover-trigger reveal-on-scroll stagger-2">
-                    <div class="p-6 h-full flex flex-col">
-                        <div class="flex justify-between items-start mb-4 gap-2">
-                            <div>
-                                <h3 class="text-xl font-bold text-white">Technicien Électronique (Stage)</h3>
-                                <p class="text-sky-300 text-sm mt-1">SET (Système Étude Technique) - Marseille</p>
-                            </div>
-                            <span class="text-xs border border-sky-500/50 px-2 py-1 rounded text-sky-300 whitespace-nowrap">Mai – Juin 2023</span>
-                        </div>
-                        <p class="text-gray-400 text-sm mb-4 flex-grow">
-                            Assemblage et montage de cartes électroniques et de sous-ensembles complexes. Contrôle qualité visuel et tests fonctionnels des équipements produits.
-                        </p>
-                        <div class="flex gap-2 mt-auto">
-                            <span class="text-xs text-gray-300 bg-gray-800 px-2 py-1 rounded border border-gray-700"><i class="fas fa-microchip mr-1"></i>Hardware</span>
-                            <span class="text-xs text-gray-300 bg-gray-800 px-2 py-1 rounded border border-gray-700">Contrôle qualité</span>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="bg-[#050a18]/60 backdrop-blur rounded-xl overflow-hidden border border-yellow-500/30 card-hover group hover-trigger reveal-on-scroll stagger-1">
-                    <div class="p-6 h-full flex flex-col">
-                        <div class="flex justify-between items-start mb-4 gap-2">
-                            <div>
-                                <h3 class="text-xl font-bold text-white">Développeur Java (Stage International)</h3>
-                                <p class="text-yellow-400 text-sm mt-1">AMANA Consulting - Essen, Allemagne</p>
-                            </div>
-                            <span class="text-xs border border-yellow-500/50 px-2 py-1 rounded text-yellow-300 whitespace-nowrap">Déc. 2022</span>
-                        </div>
-                        <p class="text-gray-400 text-sm mb-4 flex-grow">
-                            Optimisation du code via des tests unitaires et du debugging en Java. Travail en équipe dans un contexte anglophone.
-                        </p>
-                        <div class="flex gap-2 mt-auto">
-                            <span class="text-xs text-gray-300 bg-gray-800 px-2 py-1 rounded border border-gray-700"><i class="fab fa-java mr-1"></i>Java</span>
-                            <span class="text-xs text-gray-300 bg-gray-800 px-2 py-1 rounded border border-gray-700">English</span>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="bg-[#050a18]/60 backdrop-blur rounded-xl overflow-hidden border border-indigo-500/30 card-hover group hover-trigger reveal-on-scroll stagger-2">
-                    <div class="p-6 h-full flex flex-col">
-                        <div class="flex justify-between items-start mb-4 gap-2">
-                            <div>
-                                <h3 class="text-xl font-bold text-white">Technicien Informatique (Stage)</h3>
-                                <p class="text-indigo-300 text-sm mt-1">Atelier Express - Marseille</p>
-                            </div>
-                            <span class="text-xs border border-indigo-500/50 px-2 py-1 rounded text-indigo-300 whitespace-nowrap">Avril – Juin 2022</span>
-                        </div>
-                        <p class="text-gray-400 text-sm mb-4 flex-grow">
-                            Assemblage de configurations sur mesure et installation d'OS (Windows/Linux). Diagnostic de pannes matérielles et logicielles sur PC fixes et portables, réparation et remplacement des composants défectueux.
-                        </p>
-                        <div class="flex gap-2 mt-auto">
-                            <span class="text-xs text-gray-300 bg-gray-800 px-2 py-1 rounded border border-gray-700"><i class="fas fa-desktop mr-1"></i>Hardware</span>
-                            <span class="text-xs text-gray-300 bg-gray-800 px-2 py-1 rounded border border-gray-700">Support</span>
-                        </div>
-                    </div>
-                </div>
-            </div>
+            <div id="experience-grid" class="grid grid-cols-1 md:grid-cols-2 gap-6"></div>
         </div>
     </section>
 
-    <!-- PROJETS : les cartes sont générées depuis src/js/data.js -->
-    <section id="projects" class="py-20 bg-[#050a18]/40 border-t border-blue-900/30">
+    <!-- ===================== PROJETS ===================== -->
+    <section id="projects" class="section">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="text-center mb-10 reveal-on-scroll">
-                <h2 class="text-3xl md:text-4xl font-bold text-white mb-4"><span class="text-blue-500">#</span> Mes Projets</h2>
-                <div class="w-24 h-1 bg-gradient-to-r from-blue-600 to-transparent mx-auto rounded-full mb-6"></div>
-                <p class="text-gray-400 max-w-2xl mx-auto">Projets académiques et personnels : développement web, réseaux et cybersécurité.</p>
+                <h2 class="section-title"><span class="hash">#</span> <span data-i18n="projects.title">Mes projets</span></h2>
+                <div class="section-line"></div>
+                <p class="section-sub" data-i18n="projects.subtitle">Projets académiques et personnels : développement web, réseaux et cybersécurité.</p>
             </div>
-            <div id="projects-filters" class="flex flex-wrap justify-center gap-3 mb-10" role="group" aria-label="Filtrer les projets"></div>
-            <div id="projects-grid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-8"></div>
-            <div class="text-center mt-12 reveal-on-scroll">
-                <a href="https://github.com/Alex-Nguyen39" target="_blank" rel="noopener" class="btn-ghost hover-trigger"><i class="fab fa-github" aria-hidden="true"></i> Tous mes dépôts GitHub</a>
-            </div>
-        </div>
-    </section>
-
-    <section id="formation" class="py-20 bg-[#050a18]/40 relative">
-        <div class="absolute inset-0 pointer-events-none border-2 border-blue-500/20 rounded-3xl pulse-border-blue z-0"></div>
-        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 reveal-on-scroll">
-            <h2 class="text-3xl md:text-4xl font-bold text-white mb-12 text-center">Parcours Académique</h2>
-            <div class="relative border-l-2 border-blue-500/30 ml-4 space-y-12">
-                <div class="relative pl-8 hover-trigger reveal-on-scroll stagger-1">
-                    <div class="absolute -left-[9px] top-0 w-4 h-4 rounded-full bg-blue-500 shadow-[0_0_10px_#2563eb] animate-ping-slow"></div>
-                    <div class="absolute -left-[9px] top-0 w-4 h-4 rounded-full bg-blue-500"></div>
-                    <h3 class="text-xl font-bold text-white">Cycle Ingénieur en Informatique et Réseaux</h3>
-                    <span class="text-blue-400 text-sm">En cours (2026 – 2029)</span>
-                    <p class="text-gray-400 mt-1">École d'ingénieurs ESAIP - Aix-en-Provence</p>
-                </div>
-                <div class="relative pl-8 hover-trigger reveal-on-scroll stagger-2">
-                    <div class="absolute -left-[9px] top-0 w-4 h-4 rounded-full bg-[#050a18] border-2 border-blue-500"></div>
-                    <h3 class="text-xl font-bold text-white">CPGE ATS Ingénierie Industrielle</h3>
-                    <span class="text-gray-400 text-sm">Validée (2025 – 2026)</span>
-                    <p class="text-gray-400 mt-1">Lycée Polyvalent César Baldaccini - Marseille</p>
-                </div>
-                <div class="relative pl-8 hover-trigger reveal-on-scroll stagger-3">
-                    <div class="absolute -left-[9px] top-0 w-4 h-4 rounded-full bg-[#050a18] border-2 border-blue-500"></div>
-                    <h3 class="text-xl font-bold text-white">BTS CIEL - Option Informatique et Réseaux</h3>
-                    <span class="text-gray-400 text-sm">Admis (2023 – 2025)</span>
-                    <p class="text-gray-400 mt-1">Lycée Rempart-Vinci - Marseille</p>
-                </div>
-                <div class="relative pl-8 hover-trigger reveal-on-scroll stagger-1">
-                    <div class="absolute -left-[9px] top-0 w-4 h-4 rounded-full bg-[#050a18] border-2 border-blue-500"></div>
-                    <h3 class="text-xl font-bold text-white">Bac Pro Systèmes Numériques - Option RISC</h3>
-                    <span class="text-gray-400 text-sm">Mention Bien (2020 – 2023)</span>
-                    <p class="text-gray-400 mt-1">Lycée École Libre de Métiers - Marseille</p>
-                </div>
+            <div id="projects-filters" class="flex flex-wrap justify-center gap-3 mb-10" role="group"></div>
+            <div id="projects-grid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6"></div>
+            <div class="text-center mt-12">
+                <a href="https://github.com/Alex-Nguyen39" target="_blank" rel="noopener" class="btn btn-ghost hover-trigger">
+                    <i class="fab fa-github" aria-hidden="true"></i> <span data-i18n="projects.all">Tous mes dépôts GitHub</span>
+                </a>
             </div>
         </div>
     </section>
 
-    <!-- CERTIFICATIONS : les cartes sont générées depuis src/js/data.js -->
-    <section id="certifications" class="py-20">
+    <!-- ===================== FORMATION ===================== -->
+    <section id="formation" class="section">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-14 reveal-on-scroll">
+                <h2 class="section-title"><span class="hash">#</span> <span data-i18n="education.title">Parcours académique</span></h2>
+                <div class="section-line"></div>
+            </div>
+            <ol id="education-list" class="edu-list"></ol>
+        </div>
+    </section>
+
+    <!-- ===================== CERTIFICATIONS ===================== -->
+    <section id="certifications" class="section">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center mb-12 reveal-on-scroll">
-                <h2 class="text-3xl md:text-4xl font-bold text-white mb-4"><span class="text-blue-500">#</span> Certifications</h2>
-                <div class="w-24 h-1 bg-gradient-to-r from-blue-600 to-transparent mx-auto rounded-full mb-6"></div>
-                <p class="text-gray-400 max-w-2xl mx-auto">Cliquez sur un certificat pour l'agrandir.</p>
+            <div class="text-center mb-10 reveal-on-scroll">
+                <h2 class="section-title"><span class="hash">#</span> <span data-i18n="certs.title">Certifications</span></h2>
+                <div class="section-line"></div>
+                <p class="section-sub" data-i18n="certs.subtitle">Cliquez sur un certificat pour l'agrandir.</p>
             </div>
-            <div id="certifications-grid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-8"></div>
+            <div id="certifications-filters" class="flex flex-wrap justify-center gap-3 mb-10" role="group"></div>
+            <div id="certifications-grid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6"></div>
         </div>
     </section>
 
     <!-- Fenêtre d'aperçu d'un certificat -->
     <dialog id="cert-dialog" aria-labelledby="cert-dialog-title">
         <div class="dialog-bar">
-            <h3 id="cert-dialog-title" class="font-bold text-white"></h3>
-            <button type="button" id="cert-dialog-close" class="dialog-close" aria-label="Fermer"><i class="fas fa-xmark text-xl" aria-hidden="true"></i></button>
+            <h3 id="cert-dialog-title" class="font-bold"></h3>
+            <button type="button" id="cert-dialog-close" class="icon-btn" data-i18n-aria="certs.close" aria-label="Fermer"><i class="fas fa-xmark text-xl" aria-hidden="true"></i></button>
         </div>
         <img id="cert-dialog-img" src="" alt="">
         <div class="dialog-bar">
-            <span class="text-sm text-gray-400">Échap pour fermer</span>
-            <a id="cert-dialog-pdf" href="#" target="_blank" rel="noopener" class="btn-primary"><i class="fas fa-file-pdf" aria-hidden="true"></i> Ouvrir le PDF</a>
+            <span class="text-sm muted" data-i18n="certs.esc">Échap pour fermer</span>
+            <a id="cert-dialog-pdf" href="#" target="_blank" rel="noopener" class="btn btn-primary"><i class="fas fa-file-pdf" aria-hidden="true"></i> <span data-i18n="certs.open">Ouvrir le PDF</span></a>
         </div>
     </dialog>
 
-    <section id="contact" class="py-20">
-        <div class="max-w-4xl mx-auto px-4 text-center hover-trigger reveal-on-scroll">
-            <h2 class="text-3xl font-bold text-white mb-6 min-h-[40px]">
-                <span id="typing-contact" class="typing-cursor"></span>
-            </h2>
-            <p class="text-gray-300 mb-8">Disponible pour un stage de 2 mois en Europe, du 14 juin au 8 août 2027.</p>
-            <div class="flex justify-center gap-6 mb-8">
-                <a href="mailto:alexnguyen03122004@gmail.com" aria-label="E-mail" class="text-white hover:text-blue-400 transition"><i class="fas fa-envelope text-3xl"></i></a>
-                <a href="tel:+33774526369" aria-label="Téléphone" class="text-white hover:text-blue-400 transition"><i class="fas fa-phone text-3xl"></i></a>
-                <a href="https://www.linkedin.com/in/alex-nguyen-32126b290/" target="_blank" aria-label="LinkedIn" class="text-white hover:text-blue-400 transition"><i class="fab fa-linkedin text-3xl"></i></a>
-                <a href="https://github.com/Alex-Nguyen39" target="_blank" aria-label="GitHub" class="text-white hover:text-blue-400 transition"><i class="fab fa-github text-3xl"></i></a>
+    <!-- ===================== CENTRES D'INTÉRÊT ===================== -->
+    <section id="interests" class="section">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-14 reveal-on-scroll">
+                <h2 class="section-title"><span class="hash">#</span> <span data-i18n="interests.title">Centres d'intérêt</span></h2>
+                <div class="section-line"></div>
+                <p class="section-sub" data-i18n="interests.subtitle">Ce qui me motive en dehors des cours.</p>
             </div>
-            <a href="documents/CV-Alex-NGUYEN-Stage-2027.pdf" target="_blank" class="inline-flex items-center gap-2 text-blue-300 hover:text-white border border-blue-600 px-6 py-3 rounded-lg font-semibold hover:bg-blue-900/30 transition hover-trigger"><i class="fas fa-file-pdf"></i> Télécharger mon CV (PDF)</a>
+            <div id="interests-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6"></div>
         </div>
     </section>
 
-    <footer class="bg-[#03060f] py-10 border-t border-blue-900/40 text-center text-gray-500 text-sm relative overflow-hidden">
-        <div class="absolute inset-0 bg-blue-900/10 pointer-events-none"></div>
+    <!-- ===================== CONTACT ===================== -->
+    <section id="contact" class="section">
+        <div class="max-w-3xl mx-auto px-4 text-center reveal-on-scroll">
+            <h2 class="section-title mb-6 min-h-[48px]"><span id="typing-contact" class="typing-cursor"></span></h2>
+            <p class="muted mb-8" data-i18n="contact.text">Disponible pour un stage de 2 mois en Europe, du 14 juin au 8 août 2027.</p>
+            <div class="flex justify-center gap-3 mb-8">
+                <a href="mailto:alexnguyen03122004@gmail.com" aria-label="E-mail" title="E-mail" class="icon-btn hover-trigger"><i class="fas fa-envelope text-lg" aria-hidden="true"></i></a>
+                <a href="tel:+33774526369" aria-label="Téléphone / Phone" title="Téléphone / Phone" class="icon-btn hover-trigger"><i class="fas fa-phone text-lg" aria-hidden="true"></i></a>
+                <a href="https://www.linkedin.com/in/alex-nguyen-32126b290/" target="_blank" rel="noopener" aria-label="LinkedIn" title="LinkedIn" class="icon-btn hover-trigger"><i class="fab fa-linkedin text-lg" aria-hidden="true"></i></a>
+                <a href="https://github.com/Alex-Nguyen39" target="_blank" rel="noopener" aria-label="GitHub" title="GitHub" class="icon-btn hover-trigger"><i class="fab fa-github text-lg" aria-hidden="true"></i></a>
+            </div>
+            <a href="documents/CV-Alex-NGUYEN-Stage-2027.pdf" target="_blank" rel="noopener" class="btn btn-lg btn-primary hover-trigger">
+                <i class="fas fa-file-pdf" aria-hidden="true"></i> <span data-i18n="contact.cv">Télécharger mon CV (PDF)</span>
+            </a>
+        </div>
+    </section>
 
-        <div class="relative z-10 max-w-4xl mx-auto px-4">
-            <p class="mb-3 text-base">
-                Développé avec passion par <span class="text-blue-400 font-mono font-bold">Alex NGUYEN</span>
-            </p>
-            <p class="leading-relaxed">
-                Objectif Ingénieur : à la recherche d'un <strong class="text-white">stage de 2 mois en Europe</strong> pour l'été <strong class="text-white">2027</strong>.
-            </p>
+    <footer class="site-footer py-10 text-center text-sm">
+        <div class="max-w-4xl mx-auto px-4">
+            <p class="mb-3 text-base"><span data-i18n="footer.made">Développé avec passion par</span> <span class="accent font-mono font-bold">Alex NGUYEN</span></p>
+            <p class="leading-relaxed" data-i18n-html="footer.goal">Objectif ingénieur : à la recherche d'un <strong>stage de 2 mois en Europe</strong> pour l'été <strong>2027</strong>.</p>
         </div>
     </footer>
 
-    <a href="#home" id="back-to-top" aria-label="Revenir en haut" class="fixed bottom-8 right-8 bg-blue-700 hover:bg-blue-600 text-white p-3 rounded-lg shadow-lg opacity-0 invisible transition-all duration-300 z-50 flex justify-center items-center hover-trigger js-scrollTo"><i class="fas fa-arrow-up"></i></a>
+    <a href="#home" id="back-to-top" class="js-scrollTo hover-trigger" data-i18n-aria="nav.top" aria-label="Revenir en haut"><i class="fas fa-arrow-up" aria-hidden="true"></i></a>
 
-    <!-- Ordre important : données -> sections -> fond -> logique principale -->
-    <script src="src/js/data.js?v=2"></script>
-    <script src="src/js/sections.js?v=2"></script>
-    <script src="src/js/background.js?v=2"></script>
-    <script src="src/js/main.js?v=2"></script>
+    <!-- Ordre important : traductions -> données -> sections -> logique principale -->
+    <script src="src/js/i18n.js?v=3"></script>
+    <script src="src/js/data.js?v=3"></script>
+    <script src="src/js/sections.js?v=3"></script>
+    <script src="src/js/main.js?v=3"></script>
 </body>
 </html>

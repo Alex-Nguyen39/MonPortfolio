@@ -1,180 +1,165 @@
-// --- LOGIQUE PRINCIPALE (preloader, texte animé, scroll, menu, curseur, apparitions) ---
+// ============================================================
+//  LOGIQUE PRINCIPALE : preloader, thème clair/sombre, texte animé,
+//  barre de progression, menu mobile, défilement, curseur, apparitions
+// ============================================================
 
 document.addEventListener('DOMContentLoaded', () => {
-    
-    // 1. Preloader Simple
+    const root = document.documentElement;
+
+    // 1. Preloader
     const preloader = document.getElementById('preloader');
     const percentTxt = document.getElementById('loader-percentage');
     if (preloader && percentTxt) {
         let p = 0;
         const interval = setInterval(() => {
-            p += 2;
+            p += 4;
             percentTxt.textContent = p + '%';
-            if(p >= 100) {
+            if (p >= 100) {
                 clearInterval(interval);
-                preloader.classList.add('preloader-explode');
-                setTimeout(() => preloader.classList.add('preloader-hidden'), 600);
+                preloader.classList.add('preloader-hidden');
             }
         }, 16);
     }
 
-    // 2. Typing Effect Factory
-    function createTypeWriter(elementId, phrases) {
+    // 2. Thème clair / sombre (mémorisé dans le navigateur)
+    const themeButtons = document.querySelectorAll('.js-theme-toggle');
+    const updateThemeButtons = () => {
+        const dark = root.dataset.theme !== 'light';
+        themeButtons.forEach(btn => {
+            btn.querySelector('i').className = dark ? 'fas fa-sun' : 'fas fa-moon';
+            const label = t(dark ? 'theme.toLight' : 'theme.toDark');
+            btn.setAttribute('aria-label', label);
+            btn.setAttribute('title', label);
+        });
+    };
+    themeButtons.forEach(btn => btn.addEventListener('click', () => {
+        root.dataset.theme = root.dataset.theme === 'light' ? 'dark' : 'light';
+        try { localStorage.setItem('theme', root.dataset.theme); } catch (e) { /* stockage indisponible */ }
+        updateThemeButtons();
+    }));
+    updateThemeButtons();
+    document.addEventListener('langchange', updateThemeButtons);
+
+    // 3. Texte animé (machine à écrire), traduit FR / EN
+    function createTypeWriter(elementId, key) {
         const textElement = document.getElementById(elementId);
         if (!textElement) return;
-        
-        let phraseIndex = 0;
-        let charIndex = 0;
-        let isDeleting = false;
-        let typingSpeed = 100;
+        let phraseIndex = 0, charIndex = 0, isDeleting = false, timer = null;
 
         function type() {
-            const currentPhrase = phrases[phraseIndex];
-            
+            const phrases = t(key);
+            const current = phrases[phraseIndex % phrases.length];
+            let delay;
             if (isDeleting) {
-                textElement.textContent = currentPhrase.substring(0, charIndex - 1);
                 charIndex--;
-                typingSpeed = 50; 
+                delay = 45;
             } else {
-                textElement.textContent = currentPhrase.substring(0, charIndex + 1);
                 charIndex++;
-                typingSpeed = 100; 
+                delay = 90;
             }
+            textElement.textContent = current.substring(0, charIndex);
 
-            if (!isDeleting && charIndex === currentPhrase.length) {
+            if (!isDeleting && charIndex === current.length) {
                 isDeleting = true;
-                typingSpeed = 2000; 
+                delay = 2000;
             } else if (isDeleting && charIndex === 0) {
                 isDeleting = false;
                 phraseIndex = (phraseIndex + 1) % phrases.length;
-                typingSpeed = 500; 
+                delay = 400;
             }
-
-            setTimeout(type, typingSpeed);
+            timer = setTimeout(type, delay);
         }
         type();
+
+        // Changement de langue : on repart de la première phrase
+        document.addEventListener('langchange', () => {
+            clearTimeout(timer);
+            phraseIndex = 0; charIndex = 0; isDeleting = false;
+            type();
+        });
     }
+    createTypeWriter('typing-text', 'typing.hero');
+    createTypeWriter('typing-contact', 'typing.contact');
 
-    // Init Typing Effects
-    createTypeWriter('typing-text', [
-        "Étudiant Ingénieur Informatique & Réseaux",
-        "Curieux, rigoureux et polyvalent",
-        "Transformer la théorie en solutions concrètes"
-    ]);
-
-    createTypeWriter('typing-contact', [
-        "Prêt à collaborer ?",
-        "Discutons de votre projet",
-        "Disponible juin – août 2027"
-    ]);
-
-    // 3. Scroll Logic (Barre + BackToTop)
+    // 4. Barre de progression + bouton retour en haut
     const progressBar = document.getElementById('scroll-progress');
     const backBtn = document.getElementById('back-to-top');
-    
     let ticking = false;
     window.addEventListener('scroll', () => {
-        if(!ticking) {
-            window.requestAnimationFrame(() => {
-                const scroll = window.scrollY;
-                const height = document.documentElement.scrollHeight - window.innerHeight;
-                
-                if(progressBar) progressBar.style.width = (scroll / height * 100) + '%';
-                
-                if(backBtn) {
-                    if(scroll > 300) backBtn.classList.remove('opacity-0', 'invisible');
-                    else backBtn.classList.add('opacity-0', 'invisible');
-                }
-                ticking = false;
-            });
-            ticking = true;
-        }
+        if (ticking) return;
+        ticking = true;
+        window.requestAnimationFrame(() => {
+            const scroll = window.scrollY;
+            const height = document.documentElement.scrollHeight - window.innerHeight;
+            if (progressBar) progressBar.style.width = (height > 0 ? scroll / height * 100 : 0) + '%';
+            if (backBtn) backBtn.classList.toggle('is-visible', scroll > 300);
+            ticking = false;
+        });
     }, { passive: true });
 
-    // 4. Mobile Menu Toggle
+    // 5. Menu mobile
     const menuBtn = document.getElementById('menu-btn');
     const mobMenu = document.getElementById('mobile-menu');
-    if(menuBtn && mobMenu) {
-        const toggle = () => {
-            mobMenu.classList.toggle('opacity-0');
-            mobMenu.classList.toggle('invisible');
+    if (menuBtn && mobMenu) {
+        const setOpen = open => {
+            mobMenu.classList.toggle('is-open', open);
+            menuBtn.setAttribute('aria-expanded', String(open));
+            menuBtn.querySelector('i').className = open ? 'fas fa-xmark text-2xl' : 'fas fa-bars text-2xl';
         };
-        menuBtn.onclick = toggle;
-        mobMenu.querySelectorAll('a').forEach(a => a.onclick = toggle);
+        menuBtn.addEventListener('click', () => setOpen(!mobMenu.classList.contains('is-open')));
+        mobMenu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => setOpen(false)));
     }
 
-    // 5. Smooth Scroll 750ms Vanilla JS
-    document.querySelectorAll('.js-scrollTo').forEach(anchor => {
-        anchor.addEventListener('click', function(e) {
-            e.preventDefault();
-            const targetId = this.getAttribute('href');
-            const targetElement = document.querySelector(targetId);
-            if(targetElement){
-                const targetPosition = targetElement.getBoundingClientRect().top + window.scrollY - 80;
-                const startPosition = window.scrollY;
-                const distance = targetPosition - startPosition;
-                const duration = 750;
-                let start = null;
-
-                window.requestAnimationFrame(step);
-
-                function step(timestamp) {
-                    if (!start) start = timestamp;
-                    const progress = timestamp - start;
-                    // Easing swing-like
-                    const t = progress / duration;
-                    const ease = (t) => 0.5 - Math.cos(t * Math.PI) / 2;
-                    
-                    const currentProgress = Math.min(progress / duration, 1);
-                    const easeValue = ease(currentProgress);
-                    
-                    window.scrollTo(0, startPosition + distance * easeValue);
-
-                    if (progress < duration) {
-                        window.requestAnimationFrame(step);
-                    }
-                }
-            }
-        });
+    // 6. Défilement doux vers les sections (750 ms)
+    document.addEventListener('click', e => {
+        const anchor = e.target.closest('a.js-scrollTo');
+        if (!anchor) return;
+        const target = document.querySelector(anchor.getAttribute('href'));
+        if (!target) return;
+        e.preventDefault();
+        const start = window.scrollY;
+        const distance = target.getBoundingClientRect().top + start - 80 - start;
+        const duration = 750;
+        let startTime = null;
+        const ease = x => 0.5 - Math.cos(x * Math.PI) / 2;
+        function step(ts) {
+            if (startTime === null) startTime = ts;
+            const progress = Math.min((ts - startTime) / duration, 1);
+            window.scrollTo(0, start + distance * ease(progress));
+            if (progress < 1) window.requestAnimationFrame(step);
+        }
+        window.requestAnimationFrame(step);
     });
 
-    // 6. Curseur PC Uniquement
-    if (window.matchMedia("(pointer: fine)").matches) {
+    // 7. Curseur personnalisé (ordinateur uniquement)
+    if (window.matchMedia('(pointer: fine)').matches) {
         const dot = document.querySelector('.cursor-dot');
         const outline = document.querySelector('.cursor-outline');
-        let mx=0, my=0, ox=0, oy=0;
-        
-        // Dot moves instantly
-        window.addEventListener('mousemove', e => { 
-            mx=e.clientX; my=e.clientY; 
-            if(dot) dot.style.transform = `translate3d(${mx}px, ${my}px, 0) translate(-50%,-50%)`;
+        let mx = 0, my = 0, ox = 0, oy = 0;
+        window.addEventListener('mousemove', e => {
+            mx = e.clientX; my = e.clientY;
+            if (dot) dot.style.transform = `translate3d(${mx}px, ${my}px, 0) translate(-50%,-50%)`;
         }, { passive: true });
-        
-        // Outline follows smoothly
-        function loop() {
+        (function loop() {
             ox += (mx - ox) * 0.15;
             oy += (my - oy) * 0.15;
-            if(outline) outline.style.transform = `translate3d(${ox}px, ${oy}px, 0) translate(-50%,-50%)`;
+            if (outline) outline.style.transform = `translate3d(${ox}px, ${oy}px, 0) translate(-50%,-50%)`;
             requestAnimationFrame(loop);
-        }
-        loop();
-
-        // Hover triggers
-        document.querySelectorAll('.hover-trigger, a, button').forEach(el => {
-            el.addEventListener('mouseenter', () => document.body.classList.add('hovering'));
-            el.addEventListener('mouseleave', () => document.body.classList.remove('hovering'));
+        })();
+        // Délégation : fonctionne aussi pour les cartes générées en JS
+        document.addEventListener('mouseover', e => {
+            document.body.classList.toggle('hovering', !!e.target.closest('.hover-trigger, a, button'));
         });
     }
 
-    // 7. Scroll Reveal Observer (CONSERVÉ)
-    const observerOptions = { threshold: 0.1 };
-    const observer = new IntersectionObserver((entries) => {
+    // 8. Apparition des éléments au défilement
+    const observer = new IntersectionObserver(entries => {
         entries.forEach(entry => {
             if (entry.isIntersecting) {
                 entry.target.classList.add('reveal-visible');
+                observer.unobserve(entry.target);
             }
         });
-    }, observerOptions);
-
-    document.querySelectorAll('.reveal-on-scroll').forEach(el => observer.observe(el));
+    }, { threshold: 0.1 });
+    document.querySelectorAll('.reveal-on-scroll:not(.reveal-visible)').forEach(el => observer.observe(el));
 });

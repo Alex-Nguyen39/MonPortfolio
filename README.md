@@ -51,5 +51,5 @@ Les filtres sans aucun élément sont masqués automatiquement.
 
 ## Après une modification
 
-Dans `index.html`, augmenter le numéro `?v=4` (→ `?v=5`, etc.) sur les liens CSS et JS,
+Dans `index.html`, augmenter le numéro `?v=5` (→ `?v=6`, etc.) sur les liens CSS et JS,
 sinon les visiteurs peuvent garder l'ancienne version en cache.

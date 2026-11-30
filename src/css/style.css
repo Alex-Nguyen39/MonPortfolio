@@ -301,15 +301,16 @@ body.is-loaded .hero-in { animation: heroIn 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) 
 }
 
 /* ---------- FORMATION (frise alignée sur les logos) ---------- */
-.edu-list { position: relative; display: flex; flex-direction: column; gap: 1.25rem; --edu-progress: 0; }
-/* Ligne de fond, centrée sous les logos */
+/* --edu-start / --edu-end = centre du premier et du dernier logo (calculés en JS) */
+.edu-list { position: relative; display: flex; flex-direction: column; gap: 1.25rem; --edu-progress: 0; --edu-start: 1.6rem; --edu-end: calc(100% - 1.6rem); }
+/* Ligne de fond, centrée sous les logos et placée DERRIÈRE eux */
 .edu-list::before, .edu-list::after {
-    content: ""; position: absolute; left: calc(1.625rem - 1px); top: 1.5rem; width: 2px; border-radius: 2px;
+    content: ""; position: absolute; z-index: 0; left: calc(1.625rem - 1px); top: var(--edu-start); width: 2px; border-radius: 2px;
 }
-.edu-list::before { bottom: 1.5rem; background: var(--border-strong); opacity: 0.5; }
+.edu-list::before { height: calc(var(--edu-end) - var(--edu-start)); background: var(--border-strong); opacity: 0.5; }
 /* Ligne bleue qui se dessine au défilement */
-.edu-list::after { height: calc((100% - 3rem) * var(--edu-progress)); background: linear-gradient(var(--accent-text), var(--accent-strong)); box-shadow: 0 0 10px rgba(var(--glow-rgb), 0.6); }
-.edu-item { position: relative; display: flex; gap: 1.25rem; align-items: center; }
+.edu-list::after { height: calc((var(--edu-end) - var(--edu-start)) * var(--edu-progress)); background: linear-gradient(var(--accent-text), var(--accent-strong)); box-shadow: 0 0 10px rgba(var(--glow-rgb), 0.6); }
+.edu-item { position: relative; z-index: 1; display: flex; gap: 1.25rem; align-items: center; }
 .edu-marker { position: relative; z-index: 1; display: flex; }
 .edu-marker--current::after {
     content: ""; position: absolute; inset: -5px; border-radius: 1rem; border: 2px solid var(--accent);

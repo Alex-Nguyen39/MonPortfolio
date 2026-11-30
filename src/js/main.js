@@ -100,7 +100,9 @@ document.addEventListener('DOMContentLoaded', () => {
         if (ring) ring.style.strokeDashoffset = ringLength * (1 - ratio);
         if (eduList) {
             const rect = eduList.getBoundingClientRect();
-            const progress = (window.innerHeight * 0.65 - rect.top) / rect.height;
+            const start = parseFloat(eduList.style.getPropertyValue('--edu-start')) || 0;
+            const end = parseFloat(eduList.style.getPropertyValue('--edu-end')) || rect.height;
+            const progress = (window.innerHeight * 0.65 - (rect.top + start)) / Math.max(end - start, 1);
             eduList.style.setProperty('--edu-progress', Math.max(0, Math.min(1, progress)).toFixed(3));
         }
     };
@@ -110,6 +112,21 @@ document.addEventListener('DOMContentLoaded', () => {
         ticking = true;
         window.requestAnimationFrame(() => { onScroll(); ticking = false; });
     }, { passive: true });
+
+    // La ligne de la frise va du centre du premier logo au centre du dernier
+    // (offsetTop ignore les animations d'apparition, donc la mesure reste juste)
+    const updateEduLine = () => {
+        if (!eduList) return;
+        const markers = eduList.querySelectorAll('.edu-marker');
+        if (!markers.length) return;
+        const center = m => m.parentElement.offsetTop + m.offsetTop + m.offsetHeight / 2;
+        eduList.style.setProperty('--edu-start', center(markers[0]) + 'px');
+        eduList.style.setProperty('--edu-end', center(markers[markers.length - 1]) + 'px');
+    };
+    updateEduLine();
+    window.addEventListener('resize', updateEduLine);
+    window.addEventListener('load', updateEduLine);
+    document.addEventListener('langchange', updateEduLine);
     onScroll();
 
     // 5. Menu mobile

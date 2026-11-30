@@ -139,7 +139,12 @@
             grid.querySelectorAll('[data-categories]').forEach(card => {
                 const match = id === 'all' || card.dataset.categories.split(' ').includes(id);
                 card.hidden = !match;
-                if (match && fromClick) card.classList.add('reveal-visible');
+                if (match && fromClick) {
+                    // Les cartes ré-affichées « rebondissent » à leur place
+                    card.classList.remove('reveal-on-scroll', 'reveal-visible', 'filter-pop');
+                    void card.offsetWidth;
+                    card.classList.add('filter-pop');
+                }
             });
         };
         shown.forEach(f => {
@@ -236,7 +241,7 @@
         badge.append(icon('fas ' + c.icon));
         head.append(badge, el('span', 'date-pill', L(c.date)));
         body.append(head, el('h3', 'card-title', L(c.title)));
-        body.append(el('p', 'exp-company', c.issuer + ' — ' + L(c.detail)));
+        body.append(el('p', 'exp-company', c.issuer + ' - ' + L(c.detail)));
         body.append(el('p', 'card-text', L(c.description)));
         const links = el('div', 'card-links');
         links.append(externalLink({ label: t('certs.view'), icon: 'fas fa-file-pdf', url: c.pdf }, 'btn btn-ghost'));

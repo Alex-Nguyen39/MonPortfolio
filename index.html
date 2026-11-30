@@ -19,9 +19,11 @@
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <!-- ?v=... force le navigateur à recharger les fichiers après une mise à jour : augmente le numéro à chaque modification -->
-    <link rel="icon" type="image/png" href="images/favicon.png?v=3">
-    <link rel="apple-touch-icon" href="images/apple-touch-icon.png?v=3">
-    <link rel="stylesheet" href="src/css/style.css?v=3">
+    <link rel="icon" type="image/png" href="images/favicon.png?v=4">
+    <link rel="apple-touch-icon" href="images/apple-touch-icon.png?v=4">
+    <link rel="stylesheet" href="src/css/style.css?v=4">
+    <!-- Sans JavaScript, tout reste visible -->
+    <noscript><style>.hero-in, .reveal-on-scroll { opacity: 1 !important; translate: none !important; } #preloader { display: none; }</style></noscript>
 </head>
 <body class="font-sans antialiased">
 
@@ -41,7 +43,7 @@
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex justify-between h-16 items-center gap-4">
                 <a href="#home" class="brand flex-shrink-0 flex items-center gap-3 text-lg font-bold font-mono hover-trigger js-scrollTo">
-                    <img src="images/favicon.png?v=3" alt="" width="32" height="32" class="w-8 h-8 rounded-md">
+                    <img src="images/favicon.png?v=4" alt="" width="32" height="32" class="w-8 h-8 rounded-md">
                     <span>&lt;Alex.N /&gt;</span>
                 </a>
 
@@ -57,6 +59,9 @@
                 </div>
 
                 <div class="flex items-center gap-2">
+                    <a href="documents/CV-Alex-NGUYEN-Stage-2027.pdf" target="_blank" rel="noopener" class="icon-btn hidden sm:inline-flex hover-trigger" data-i18n-aria="nav.cv" aria-label="Télécharger mon CV" title="Télécharger mon CV">
+                        <i class="fas fa-file-arrow-down" aria-hidden="true"></i><span>CV</span>
+                    </a>
                     <button type="button" class="icon-btn js-theme-toggle hover-trigger" aria-label="Passer en thème clair" title="Passer en thème clair"><i class="fas fa-sun" aria-hidden="true"></i></button>
                     <button type="button" class="icon-btn js-lang-toggle hover-trigger" data-i18n-aria="lang.switch" aria-label="Switch to English" title="Switch to English">
                         <i class="fas fa-language" aria-hidden="true"></i><span data-i18n="lang.button">EN</span>
@@ -84,30 +89,32 @@
     </div>
 
     <!-- ===================== ACCUEIL ===================== -->
-    <section id="home" class="pt-32 pb-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto min-h-screen flex items-center">
+    <section id="home" class="pt-32 pb-12 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto min-h-screen flex flex-col justify-center">
         <div class="flex flex-col md:flex-row items-center justify-between w-full gap-12">
-            <div class="md:w-1/2 text-center md:text-left reveal-on-scroll">
-                <span class="pill mb-5" data-i18n="hero.badge">Recherche stage 2 mois · 14 juin – 8 août 2027</span>
-                <h1 class="text-4xl md:text-5xl lg:text-6xl font-extrabold mb-6 leading-tight tracking-tight">
+            <div class="md:w-1/2 text-center md:text-left">
+                <span class="pill mb-5 hero-in" style="--d: 0s"><span class="live-dot" aria-hidden="true"></span><span data-i18n="hero.badge">Recherche stage 2 mois · 14 juin – 8 août 2027</span></span>
+                <h1 class="text-4xl md:text-5xl lg:text-6xl font-extrabold mb-6 leading-tight tracking-tight hero-in" style="--d: 0.12s">
                     <span data-i18n="hero.hello">Salut, je suis</span><br><span class="gradient-text">Alex NGUYEN</span>
                 </h1>
-                <p class="text-lg md:text-xl mb-6 font-mono min-h-[56px]">
+                <p class="text-lg md:text-xl mb-6 font-mono min-h-[56px] hero-in" style="--d: 0.24s">
                     <span class="accent">&gt;</span> <span id="typing-text" class="typing-cursor"></span>
                 </p>
-                <p class="muted mb-8 text-lg max-w-lg mx-auto md:mx-0 leading-relaxed" data-i18n-html="hero.intro">
+                <p class="muted mb-8 text-lg max-w-lg mx-auto md:mx-0 leading-relaxed hero-in" style="--d: 0.36s" data-i18n-html="hero.intro">
                     Étudiant en 3e année de cycle ingénieur à l'<strong>ESAIP</strong> (Informatique &amp; Réseaux). Curieux, rigoureux et polyvalent, avec de l'expérience en <strong>maintenance informatique</strong>, <strong>montage en atelier</strong> et <strong>logistique</strong>. Je recherche un stage de 2 mois en Europe.
                 </p>
-                <div class="flex flex-col sm:flex-row gap-3 justify-center md:justify-start">
-                    <a href="#contact" class="btn btn-lg btn-primary hover-trigger js-scrollTo" data-i18n="hero.contact">Me contacter</a>
-                    <a href="documents/CV-Alex-NGUYEN-Stage-2027.pdf" target="_blank" rel="noopener" class="btn btn-lg btn-ghost hover-trigger">
+                <div class="flex flex-col sm:flex-row gap-3 justify-center md:justify-start hero-in" style="--d: 0.48s">
+                    <a href="#contact" class="btn btn-lg btn-primary btn-ripple magnetic hover-trigger js-scrollTo"><span data-i18n="hero.contact">Me contacter</span> <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
+                    <a href="documents/CV-Alex-NGUYEN-Stage-2027.pdf" target="_blank" rel="noopener" class="btn btn-lg btn-ghost magnetic hover-trigger">
                         <i class="fas fa-download" aria-hidden="true"></i> <span data-i18n="hero.cv">Mon CV</span>
                     </a>
                 </div>
             </div>
 
-            <div class="md:w-1/2 flex justify-center relative reveal-on-scroll stagger-2">
+            <div class="md:w-1/2 flex justify-center relative hero-in" style="--d: 0.3s">
                 <div class="hero-glow absolute w-80 h-80 rounded-full blur-2xl -z-10"></div>
                 <div class="relative w-64 h-64 md:w-80 md:h-80">
+                    <div class="photo-ring" aria-hidden="true"></div>
+                    <div class="photo-orbit" aria-hidden="true"></div>
                     <div class="hero-photo w-full h-full rounded-full overflow-hidden">
                         <img src="images/profile.jpg" alt="Alex NGUYEN" class="w-full h-full object-cover">
                     </div>
@@ -122,6 +129,16 @@
                 </div>
             </div>
         </div>
+
+        <!-- Chiffres clés (comptent jusqu'à la valeur à l'affichage) -->
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mt-16 w-full">
+            <div class="card stat reveal-on-scroll stagger-1"><p class="stat-number"><span class="js-count" data-count-from="EXPERIENCES">0</span></p><p class="stat-label" data-i18n="stats.experience">Expériences professionnelles</p></div>
+            <div class="card stat reveal-on-scroll stagger-2"><p class="stat-number"><span class="js-count" data-count-from="PROJECTS">0</span></p><p class="stat-label" data-i18n="stats.projects">Projets réalisés</p></div>
+            <div class="card stat reveal-on-scroll stagger-3"><p class="stat-number"><span class="js-count" data-count-from="CERTIFICATIONS">0</span></p><p class="stat-label" data-i18n="stats.certs">Certifications</p></div>
+            <div class="card stat reveal-on-scroll stagger-1"><p class="stat-number">+<span class="js-count" data-count="30">0</span></p><p class="stat-label" data-i18n="stats.devices">Postes informatiques administrés</p></div>
+        </div>
+
+        <a href="#skills" class="scroll-hint js-scrollTo self-center mt-10 text-2xl" data-i18n-aria="nav.next" aria-label="Section suivante"><i class="fas fa-chevron-down" aria-hidden="true"></i></a>
     </section>
 
     <!-- Les sections ci-dessous sont remplies depuis src/js/data.js -->
@@ -170,7 +187,7 @@
     <section id="formation" class="section">
         <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="text-center mb-14 reveal-on-scroll">
-                <h2 class="section-title"><span class="hash">#</span> <span data-i18n="education.title">Parcours académique</span></h2>
+                <h2 class="section-title"><span class="hash">#</span> <span data-i18n="education.title">Formation</span></h2>
                 <div class="section-line"></div>
             </div>
             <ol id="education-list" class="edu-list"></ol>
@@ -226,11 +243,19 @@
                 <a href="https://www.linkedin.com/in/alex-nguyen-32126b290/" target="_blank" rel="noopener" aria-label="LinkedIn" title="LinkedIn" class="icon-btn hover-trigger"><i class="fab fa-linkedin text-lg" aria-hidden="true"></i></a>
                 <a href="https://github.com/Alex-Nguyen39" target="_blank" rel="noopener" aria-label="GitHub" title="GitHub" class="icon-btn hover-trigger"><i class="fab fa-github text-lg" aria-hidden="true"></i></a>
             </div>
-            <a href="documents/CV-Alex-NGUYEN-Stage-2027.pdf" target="_blank" rel="noopener" class="btn btn-lg btn-primary hover-trigger">
-                <i class="fas fa-file-pdf" aria-hidden="true"></i> <span data-i18n="contact.cv">Télécharger mon CV (PDF)</span>
-            </a>
+            <div class="flex flex-col sm:flex-row gap-3 justify-center">
+                <a href="documents/CV-Alex-NGUYEN-Stage-2027.pdf" target="_blank" rel="noopener" class="btn btn-lg btn-primary magnetic hover-trigger">
+                    <i class="fas fa-file-pdf" aria-hidden="true"></i> <span data-i18n="contact.cv">Télécharger mon CV (PDF)</span>
+                </a>
+                <button type="button" class="btn btn-lg btn-ghost magnetic hover-trigger js-copy-email" data-email="alexnguyen03122004@gmail.com">
+                    <i class="fas fa-copy" aria-hidden="true"></i> <span data-i18n="contact.copy">Copier mon e-mail</span>
+                </button>
+            </div>
         </div>
     </section>
+
+    <!-- Message de confirmation (e-mail copié) -->
+    <div id="toast" role="status" aria-live="polite"><i class="fas fa-circle-check" aria-hidden="true"></i><span></span></div>
 
     <footer class="site-footer py-10 text-center text-sm">
         <div class="max-w-4xl mx-auto px-4">
@@ -239,12 +264,15 @@
         </div>
     </footer>
 
-    <a href="#home" id="back-to-top" class="js-scrollTo hover-trigger" data-i18n-aria="nav.top" aria-label="Revenir en haut"><i class="fas fa-arrow-up" aria-hidden="true"></i></a>
+    <a href="#home" id="back-to-top" class="js-scrollTo hover-trigger" data-i18n-aria="nav.top" aria-label="Revenir en haut">
+        <svg class="progress-ring" viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="24"></circle></svg>
+        <i class="fas fa-arrow-up" aria-hidden="true"></i>
+    </a>
 
     <!-- Ordre important : traductions -> données -> sections -> logique principale -->
-    <script src="src/js/i18n.js?v=3"></script>
-    <script src="src/js/data.js?v=3"></script>
-    <script src="src/js/sections.js?v=3"></script>
-    <script src="src/js/main.js?v=3"></script>
+    <script src="src/js/i18n.js?v=4"></script>
+    <script src="src/js/data.js?v=4"></script>
+    <script src="src/js/sections.js?v=4"></script>
+    <script src="src/js/main.js?v=4"></script>
 </body>
 </html>

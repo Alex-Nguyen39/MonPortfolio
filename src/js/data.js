@@ -91,7 +91,7 @@ const EXPERIENCES = [
         company: 'SET (Système Étude Technique)',
         location: 'Marseille',
         date: { fr: 'Mai – Juin 2023', en: 'May – Jun 2023' },
-        logo: '', initials: 'SET',
+        logo: 'images/logos/set.png',
         description: {
             fr: 'Assemblage et montage de cartes électroniques et de sous-ensembles complexes. Contrôle qualité visuel et tests fonctionnels des équipements produits.',
             en: 'Assembled electronic boards and complex sub-assemblies. Visual quality control and functional testing of manufactured equipment.'
@@ -103,7 +103,7 @@ const EXPERIENCES = [
         company: 'AMANA Consulting',
         location: { fr: 'Essen, Allemagne', en: 'Essen, Germany' },
         date: { fr: 'Déc. 2022', en: 'Dec 2022' },
-        logo: '', initials: 'AM',
+        logo: 'images/logos/amana.png',
         description: {
             fr: 'Optimisation du code via des tests unitaires et du debugging en Java. Travail en équipe dans un contexte anglophone.',
             en: 'Improved code quality through unit testing and debugging in Java. Teamwork in an English-speaking environment.'
@@ -115,7 +115,7 @@ const EXPERIENCES = [
         company: 'Atelier Express',
         location: 'Marseille',
         date: { fr: 'Avril – Juin 2022', en: 'Apr – Jun 2022' },
-        logo: '', initials: 'AE',
+        logo: 'images/logos/atelier-express.jpg',
         description: {
             fr: "Assemblage de configurations sur mesure et installation d'OS (Windows/Linux). Diagnostic de pannes matérielles et logicielles sur PC fixes et portables, réparation et remplacement des composants défectueux.",
             en: 'Built custom PC configurations and installed operating systems (Windows/Linux). Diagnosed hardware and software faults on desktops and laptops; repaired and replaced faulty components.'
@@ -211,25 +211,6 @@ const PROJECTS = [
         ]
     },
     {
-        title: { fr: 'Portfolio personnel', en: 'Personal Portfolio' },
-        categories: ['web'],
-        context: { fr: 'Projet personnel', en: 'Personal project' },
-        year: '2026',
-        status: { fr: 'En ligne', en: 'Live' },
-        image: '',
-        icon: 'fa-laptop-code',
-        description: {
-            fr: 'Ce site : HTML, Tailwind CSS et JavaScript sans framework, hébergé sur GitHub Pages. Thème clair/sombre, version française et anglaise, sections générées depuis un fichier de données.',
-            en: 'This website: HTML, Tailwind CSS and framework-free JavaScript, hosted on GitHub Pages. Light/dark theme, French and English versions, sections generated from a data file.'
-        },
-        role: '',
-        tags: ['HTML', 'Tailwind CSS', 'JavaScript', 'GitHub Pages'],
-        links: [
-            { label: 'GitHub', icon: 'fab fa-github', url: 'https://github.com/Alex-Nguyen39/MonPortfolio' },
-            { label: { fr: 'Voir le site', en: 'View site' }, icon: 'fas fa-arrow-up-right-from-square', url: 'https://alex-nguyen39.github.io/MonPortfolio/' }
-        ]
-    },
-    {
         title: { fr: 'Travaux pratiques BTS CIEL', en: 'BTS CIEL Lab Work' },
         categories: ['logiciel'],
         context: 'BTS CIEL · Lycée Rempart-Vinci',
@@ -308,14 +289,14 @@ const CERTIFICATIONS = [
 const INTERESTS = [
     {
         icon: 'fa-medal',
-        logo: '',
+        logo: 'images/logos/judo.jpg',
         title: 'Judo',
         subtitle: { fr: 'Ceinture marron', en: 'Brown belt' },
         description: { fr: 'Compétition, persévérance et respect des valeurs sportives.', en: 'Competition, perseverance and respect for sporting values.' }
     },
     {
         icon: 'fa-dumbbell',
-        logo: '',
+        logo: 'images/logos/basic-fit.png',
         title: { fr: 'Musculation', en: 'Strength training' },
         subtitle: { fr: "Basic-Fit depuis plus d'un an", en: 'Basic-Fit member for over a year' },
         description: { fr: 'Rigueur, discipline personnelle et dépassement de soi.', en: 'Rigour, self-discipline and pushing my limits.' }

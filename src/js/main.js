@@ -1,24 +1,33 @@
 // ============================================================
-//  LOGIQUE PRINCIPALE : preloader, thème clair/sombre, texte animé,
-//  barre de progression, menu mobile, défilement, curseur, apparitions
+//  LOGIQUE PRINCIPALE & ANIMATIONS
+//  preloader, thème, texte animé, défilement, menu, curseur,
+//  apparitions, menu actif, chiffres clés, cartes 3D, boutons
+//  « aimant », frise qui se dessine, copie de l'e-mail
 // ============================================================
 
 document.addEventListener('DOMContentLoaded', () => {
     const root = document.documentElement;
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const finePointer = window.matchMedia('(pointer: fine)').matches;
 
-    // 1. Preloader
+    // 1. Preloader avec « explosion » de sortie, puis entrée du hero
     const preloader = document.getElementById('preloader');
     const percentTxt = document.getElementById('loader-percentage');
+    const startPage = () => document.body.classList.add('is-loaded');
     if (preloader && percentTxt) {
         let p = 0;
         const interval = setInterval(() => {
-            p += 4;
-            percentTxt.textContent = p + '%';
+            p += 3;
+            percentTxt.textContent = Math.min(p, 100) + '%';
             if (p >= 100) {
                 clearInterval(interval);
-                preloader.classList.add('preloader-hidden');
+                preloader.classList.add('preloader-explode');
+                setTimeout(() => { preloader.classList.add('preloader-hidden'); startPage(); }, 550);
             }
         }, 16);
+    } else {
+        if (preloader) preloader.classList.add('preloader-hidden');
+        startPage();
     }
 
     // 2. Thème clair / sombre (mémorisé dans le navigateur)
@@ -49,14 +58,8 @@ document.addEventListener('DOMContentLoaded', () => {
         function type() {
             const phrases = t(key);
             const current = phrases[phraseIndex % phrases.length];
-            let delay;
-            if (isDeleting) {
-                charIndex--;
-                delay = 45;
-            } else {
-                charIndex++;
-                delay = 90;
-            }
+            let delay = isDeleting ? 45 : 90;
+            charIndex += isDeleting ? -1 : 1;
             textElement.textContent = current.substring(0, charIndex);
 
             if (!isDeleting && charIndex === current.length) {
@@ -71,7 +74,6 @@ document.addEventListener('DOMContentLoaded', () => {
         }
         type();
 
-        // Changement de langue : on repart de la première phrase
         document.addEventListener('langchange', () => {
             clearTimeout(timer);
             phraseIndex = 0; charIndex = 0; isDeleting = false;
@@ -81,21 +83,34 @@ document.addEventListener('DOMContentLoaded', () => {
     createTypeWriter('typing-text', 'typing.hero');
     createTypeWriter('typing-contact', 'typing.contact');
 
-    // 4. Barre de progression + bouton retour en haut
+    // 4. Défilement : barre de progression, bouton retour (anneau), frise Formation
     const progressBar = document.getElementById('scroll-progress');
     const backBtn = document.getElementById('back-to-top');
+    const ring = document.querySelector('.progress-ring circle');
+    const ringLength = ring ? 2 * Math.PI * ring.r.baseVal.value : 0;
+    if (ring) { ring.style.strokeDasharray = ringLength; ring.style.strokeDashoffset = ringLength; }
+    const eduList = document.getElementById('education-list');
+
+    const onScroll = () => {
+        const scroll = window.scrollY;
+        const height = document.documentElement.scrollHeight - window.innerHeight;
+        const ratio = height > 0 ? scroll / height : 0;
+        if (progressBar) progressBar.style.width = (ratio * 100) + '%';
+        if (backBtn) backBtn.classList.toggle('is-visible', scroll > 300);
+        if (ring) ring.style.strokeDashoffset = ringLength * (1 - ratio);
+        if (eduList) {
+            const rect = eduList.getBoundingClientRect();
+            const progress = (window.innerHeight * 0.65 - rect.top) / rect.height;
+            eduList.style.setProperty('--edu-progress', Math.max(0, Math.min(1, progress)).toFixed(3));
+        }
+    };
     let ticking = false;
     window.addEventListener('scroll', () => {
         if (ticking) return;
         ticking = true;
-        window.requestAnimationFrame(() => {
-            const scroll = window.scrollY;
-            const height = document.documentElement.scrollHeight - window.innerHeight;
-            if (progressBar) progressBar.style.width = (height > 0 ? scroll / height * 100 : 0) + '%';
-            if (backBtn) backBtn.classList.toggle('is-visible', scroll > 300);
-            ticking = false;
-        });
+        window.requestAnimationFrame(() => { onScroll(); ticking = false; });
     }, { passive: true });
+    onScroll();
 
     // 5. Menu mobile
     const menuBtn = document.getElementById('menu-btn');
@@ -118,7 +133,7 @@ document.addEventListener('DOMContentLoaded', () => {
         if (!target) return;
         e.preventDefault();
         const start = window.scrollY;
-        const distance = target.getBoundingClientRect().top + start - 80 - start;
+        const distance = target.getBoundingClientRect().top - 80;
         const duration = 750;
         let startTime = null;
         const ease = x => 0.5 - Math.cos(x * Math.PI) / 2;
@@ -132,7 +147,7 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 
     // 7. Curseur personnalisé (ordinateur uniquement)
-    if (window.matchMedia('(pointer: fine)').matches) {
+    if (finePointer) {
         const dot = document.querySelector('.cursor-dot');
         const outline = document.querySelector('.cursor-outline');
         let mx = 0, my = 0, ox = 0, oy = 0;
@@ -146,20 +161,123 @@ document.addEventListener('DOMContentLoaded', () => {
             if (outline) outline.style.transform = `translate3d(${ox}px, ${oy}px, 0) translate(-50%,-50%)`;
             requestAnimationFrame(loop);
         })();
-        // Délégation : fonctionne aussi pour les cartes générées en JS
         document.addEventListener('mouseover', e => {
             document.body.classList.toggle('hovering', !!e.target.closest('.hover-trigger, a, button'));
         });
     }
 
     // 8. Apparition des éléments au défilement
-    const observer = new IntersectionObserver(entries => {
+    const revealObserver = new IntersectionObserver(entries => {
         entries.forEach(entry => {
             if (entry.isIntersecting) {
                 entry.target.classList.add('reveal-visible');
-                observer.unobserve(entry.target);
+                revealObserver.unobserve(entry.target);
             }
         });
     }, { threshold: 0.1 });
-    document.querySelectorAll('.reveal-on-scroll:not(.reveal-visible)').forEach(el => observer.observe(el));
+    document.querySelectorAll('.reveal-on-scroll:not(.reveal-visible)').forEach(el => revealObserver.observe(el));
+
+    // 9. Menu : la section affichée est soulignée
+    const navLinks = [...document.querySelectorAll('.site-nav .nav-link')];
+    const spy = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+            if (!entry.isIntersecting) return;
+            const id = '#' + entry.target.id;
+            navLinks.forEach(link => link.classList.toggle('is-active', link.getAttribute('href') === id));
+        });
+    }, { rootMargin: '-45% 0px -50% 0px' });
+    document.querySelectorAll('main section[id], body > section[id]').forEach(s => spy.observe(s));
+
+    // 10. Chiffres clés qui comptent jusqu'à leur valeur
+    const sources = { EXPERIENCES, PROJECTS, CERTIFICATIONS };
+    const counters = document.querySelectorAll('.js-count');
+    counters.forEach(c => {
+        const from = c.dataset.countFrom;
+        c.dataset.target = from && sources[from] ? sources[from].length : Number(c.dataset.count || 0);
+    });
+    const countObserver = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+            if (!entry.isIntersecting) return;
+            const el = entry.target;
+            const target = Number(el.dataset.target);
+            countObserver.unobserve(el);
+            const duration = 1400;
+            let start = null;
+            const step = ts => {
+                if (start === null) start = ts;
+                const p = Math.min((ts - start) / duration, 1);
+                el.textContent = Math.round(target * (1 - Math.pow(1 - p, 3)));
+                if (p < 1) requestAnimationFrame(step);
+            };
+            requestAnimationFrame(step);
+        });
+    }, { threshold: 0.6 });
+    counters.forEach(c => countObserver.observe(c));
+
+    // 11. Cartes : inclinaison 3D légère + halo qui suit la souris
+    //     (désactivé si le système demande de réduire les animations)
+    if (finePointer && !reduceMotion) {
+        let activeCard = null;
+        const resetCard = card => {
+            card.style.removeProperty('--rx');
+            card.style.removeProperty('--ry');
+        };
+        document.addEventListener('mousemove', e => {
+            const card = e.target.closest('.card');
+            if (activeCard && activeCard !== card) resetCard(activeCard);
+            activeCard = card;
+            if (!card) return;
+            const r = card.getBoundingClientRect();
+            const x = (e.clientX - r.left) / r.width;
+            const y = (e.clientY - r.top) / r.height;
+            card.style.setProperty('--mx', (x * 100).toFixed(1) + '%');
+            card.style.setProperty('--my', (y * 100).toFixed(1) + '%');
+            const tilt = card.classList.contains('stat') || card.classList.contains('edu-body') ? 0 : 4;
+            card.style.setProperty('--rx', ((0.5 - y) * tilt).toFixed(2) + 'deg');
+            card.style.setProperty('--ry', ((x - 0.5) * tilt).toFixed(2) + 'deg');
+        }, { passive: true });
+        document.addEventListener('mouseleave', () => { if (activeCard) resetCard(activeCard); });
+
+        // 12. Boutons « aimant » : ils suivent légèrement la souris
+        document.querySelectorAll('.magnetic').forEach(btn => {
+            btn.addEventListener('mousemove', e => {
+                const r = btn.getBoundingClientRect();
+                const dx = (e.clientX - (r.left + r.width / 2)) * 0.18;
+                const dy = (e.clientY - (r.top + r.height / 2)) * 0.25;
+                btn.style.translate = `${dx.toFixed(1)}px ${dy.toFixed(1)}px`;
+            });
+            btn.addEventListener('mouseleave', () => { btn.style.translate = ''; });
+        });
+    }
+
+    // 13. Copier l'e-mail en un clic (pratique pour les recruteurs)
+    const toast = document.getElementById('toast');
+    let toastTimer = null;
+    const showToast = message => {
+        if (!toast) return;
+        toast.querySelector('span').textContent = message;
+        toast.classList.add('is-visible');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toast.classList.remove('is-visible'), 2600);
+    };
+    document.querySelectorAll('.js-copy-email').forEach(btn => btn.addEventListener('click', async () => {
+        const email = btn.dataset.email;
+        try {
+            await navigator.clipboard.writeText(email);
+            showToast(t('toast.copied'));
+        } catch (err) {
+            // Méthode de secours pour les navigateurs qui bloquent le presse-papiers
+            const area = document.createElement('textarea');
+            area.value = email;
+            area.setAttribute('readonly', '');
+            area.style.position = 'fixed';
+            area.style.opacity = '0';
+            document.body.append(area);
+            area.select();
+            let ok = false;
+            try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+            area.remove();
+            showToast(t(ok ? 'toast.copied' : 'toast.error'));
+        }
+    }));
 });

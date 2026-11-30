@@ -7,8 +7,10 @@
     <meta name="description" content="Portfolio d'Alex NGUYEN, étudiant ingénieur en informatique et réseaux à l'ESAIP. Recherche d'un stage de 2 mois en Europe (juin - août 2027).">
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link rel="icon" href="logo.png">
-    <link rel="stylesheet" href="style.css">
+    <!-- ?v=... force le navigateur à recharger les fichiers après une mise à jour : change le numéro à chaque modification -->
+    <link rel="icon" type="image/png" href="images/favicon.png?v=2">
+    <link rel="apple-touch-icon" href="images/apple-touch-icon.png?v=2">
+    <link rel="stylesheet" href="src/css/style.css?v=2">
 </head>
 <body class="font-sans antialiased selection:bg-blue-600 selection:text-white">
 
@@ -32,17 +34,22 @@
     <nav class="fixed top-0 left-0 w-full bg-[#050a18]/85 backdrop-blur-md shadow-lg z-[50] border-b border-blue-900/40">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex justify-between h-16 items-center">
-                <a href="#home" class="flex-shrink-0 text-xl font-bold font-mono text-blue-500 hover-trigger js-scrollTo">&lt;Alex.N /&gt;</a>
+                <a href="#home" class="flex-shrink-0 flex items-center gap-3 text-xl font-bold font-mono text-blue-400 hover-trigger js-scrollTo">
+                    <img src="images/favicon.png?v=2" alt="" width="32" height="32" class="w-8 h-8 rounded-md shadow-[0_0_12px_rgba(37,99,235,0.5)]">
+                    &lt;Alex.N /&gt;
+                </a>
 
-                <div class="hidden md:flex items-center flex-grow justify-end space-x-8">
+                <div class="hidden lg:flex items-center flex-grow justify-end space-x-4 xl:space-x-6">
                     <a href="#home" class="nav-link px-3 py-2 text-sm font-medium hover:text-blue-400 transition hover-trigger js-scrollTo">Accueil</a>
                     <a href="#skills" class="nav-link px-3 py-2 text-sm font-medium hover:text-blue-400 transition hover-trigger js-scrollTo">Compétences</a>
                     <a href="#experience" class="nav-link px-3 py-2 text-sm font-medium hover:text-blue-400 transition hover-trigger js-scrollTo">Expériences</a>
+                    <a href="#projects" class="nav-link px-3 py-2 text-sm font-medium hover:text-blue-400 transition hover-trigger js-scrollTo">Projets</a>
                     <a href="#formation" class="nav-link px-3 py-2 text-sm font-medium hover:text-blue-400 transition hover-trigger js-scrollTo">Formation</a>
+                    <a href="#certifications" class="nav-link px-3 py-2 text-sm font-medium hover:text-blue-400 transition hover-trigger js-scrollTo">Certifications</a>
                     <a href="#contact" class="nav-link px-3 py-2 text-sm font-medium hover:text-blue-400 transition hover-trigger js-scrollTo">Contact</a>
                 </div>
 
-                <div class="md:hidden">
+                <div class="lg:hidden">
                     <button id="menu-btn" aria-label="Ouvrir le menu" class="text-blue-400 hover:text-white focus:outline-none transition-transform duration-300 hover-trigger">
                         <i class="fas fa-bars text-2xl"></i>
                     </button>
@@ -58,8 +65,9 @@
         <a href="#home" class="text-white hover:text-blue-400 mobile-link js-scrollTo">Accueil</a>
         <a href="#skills" class="text-white hover:text-blue-400 mobile-link js-scrollTo">Compétences</a>
         <a href="#experience" class="text-white hover:text-blue-400 mobile-link js-scrollTo">Expériences</a>
+        <a href="#projects" class="text-white hover:text-blue-400 mobile-link js-scrollTo">Projets</a>
         <a href="#formation" class="text-white hover:text-blue-400 mobile-link js-scrollTo">Formation</a>
-        <a href="https://github.com/Alex-Nguyen39/Projet_Borne_Orientation_E6_TEMA" target="_blank" class="text-white hover:text-blue-400 mobile-link flex items-center gap-2"><i class="fab fa-github"></i> Projets</a>
+        <a href="#certifications" class="text-white hover:text-blue-400 mobile-link js-scrollTo">Certifications</a>
         <a href="#contact" class="text-white hover:text-blue-400 mobile-link js-scrollTo">Contact</a>
     </div>
 
@@ -80,7 +88,7 @@
                 </p>
                 <div class="flex flex-col sm:flex-row gap-4 justify-center md:justify-start">
                     <a href="#contact" class="bg-blue-700 text-white px-8 py-3 rounded-lg font-bold hover:bg-blue-600 transition duration-300 hover-trigger js-scrollTo shadow-[0_0_20px_rgba(37,99,235,0.35)]">Me Contacter</a>
-                    <a href="CV-Alex-NGUYEN-Stage-2027.pdf" target="_blank" class="border border-blue-600 text-blue-300 px-8 py-3 rounded-lg font-bold hover:bg-blue-900/30 transition duration-300 hover-trigger flex items-center justify-center gap-2"><i class="fas fa-download"></i> Mon CV</a>
+                    <a href="documents/CV-Alex-NGUYEN-Stage-2027.pdf" target="_blank" class="border border-blue-600 text-blue-300 px-8 py-3 rounded-lg font-bold hover:bg-blue-900/30 transition duration-300 hover-trigger flex items-center justify-center gap-2"><i class="fas fa-download"></i> Mon CV</a>
                 </div>
             </div>
 
@@ -89,7 +97,7 @@
                 <div class="relative w-64 h-64 md:w-80 md:h-80">
                     <div class="absolute inset-0 border-2 border-dashed border-blue-500/50 rounded-full animate-[spin_10s_linear_infinite]"></div>
                     <div class="w-full h-full rounded-full bg-gray-900 border-4 border-blue-600 flex items-center justify-center overflow-hidden floating shadow-2xl hover-trigger">
-                        <img src="Profile.jpg" alt="Alex NGUYEN" class="w-full h-full object-cover opacity-90 hover:opacity-100 transition duration-500">
+                        <img src="images/profile.jpg" alt="Alex NGUYEN" class="w-full h-full object-cover opacity-90 hover:opacity-100 transition duration-500">
                     </div>
                     <div class="absolute bottom-6 -left-12 bg-[#050a18]/80 backdrop-blur border border-blue-600 p-2 rounded-lg shadow-lg flex items-center gap-2 badge-animated" style="animation-delay: 1s;">
                         <i class="fas fa-shield-alt text-xl text-blue-400"></i>
@@ -160,30 +168,6 @@
             </div>
 
             <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
-                <div class="bg-[#050a18]/60 backdrop-blur rounded-xl overflow-hidden border border-sky-500/30 card-hover group md:col-span-2 hover-trigger reveal-on-scroll">
-                    <div class="p-6 h-full flex flex-col">
-                        <div class="flex flex-col md:flex-row justify-between items-start mb-4 gap-2">
-                            <div>
-                                <div class="flex items-center gap-3">
-                                     <h3 class="text-xl font-bold text-white">Développeur Full-Stack · Borne Interactive d'Orientation (Projet JPO)</h3>
-                                     <a href="https://github.com/Alex-Nguyen39/Projet_Borne_Orientation_E6_TEMA" target="_blank" aria-label="Voir le projet sur GitHub" class="text-white hover:text-white transition ripple-effect p-2 bg-sky-900/20 border border-sky-500/50 hover:bg-sky-800/50 hover-trigger"><i class="fab fa-github text-2xl"></i></a>
-                                </div>
-                                <p class="text-sky-300 text-sm mt-1">Lycée Rempart-Vinci (Projet académique) - Marseille</p>
-                            </div>
-                            <span class="text-xs border border-sky-500/50 px-3 py-1 rounded text-sky-300 whitespace-nowrap">Janv. – Mai 2025</span>
-                        </div>
-                        <p class="text-gray-300 text-sm mb-2"><strong>Contexte :</strong> Conception et développement d'une borne interactive autonome pour digitaliser l'orientation des visiteurs lors des Journées Portes Ouvertes (plan numérique, guidage, QR-Codes personnalisés).</p>
-                        <p class="text-gray-300 text-sm mb-4"><strong>Réalisations :</strong> Structuration et administration de la base de données SQL, intégration du système de mailing et de la gestion SMTP via PHPMailer.</p>
-                        <div class="flex flex-wrap gap-2 mt-auto">
-                            <span class="text-xs text-gray-300 bg-gray-800 px-2 py-1 rounded border border-gray-700">PHP/MySQL</span>
-                            <span class="text-xs text-gray-300 bg-gray-800 px-2 py-1 rounded border border-gray-700">PHPMailer/SMTP</span>
-                            <span class="text-xs text-gray-300 bg-gray-800 px-2 py-1 rounded border border-gray-700">JS/Canvas</span>
-                            <span class="text-xs text-gray-300 bg-gray-800 px-2 py-1 rounded border border-gray-700">Raspberry Pi</span>
-                            <span class="text-xs text-gray-300 bg-gray-800 px-2 py-1 rounded border border-gray-700">Bootstrap</span>
-                        </div>
-                    </div>
-                </div>
-
                 <div class="bg-[#050a18]/60 backdrop-blur rounded-xl overflow-hidden border border-orange-500/30 card-hover group hover-trigger reveal-on-scroll stagger-1">
                     <div class="p-6 h-full flex flex-col">
                         <div class="flex justify-between items-start mb-4 gap-2">
@@ -301,6 +285,22 @@
         </div>
     </section>
 
+    <!-- PROJETS : les cartes sont générées depuis src/js/data.js -->
+    <section id="projects" class="py-20 bg-[#050a18]/40 border-t border-blue-900/30">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-10 reveal-on-scroll">
+                <h2 class="text-3xl md:text-4xl font-bold text-white mb-4"><span class="text-blue-500">#</span> Mes Projets</h2>
+                <div class="w-24 h-1 bg-gradient-to-r from-blue-600 to-transparent mx-auto rounded-full mb-6"></div>
+                <p class="text-gray-400 max-w-2xl mx-auto">Projets académiques et personnels : développement web, réseaux et cybersécurité.</p>
+            </div>
+            <div id="projects-filters" class="flex flex-wrap justify-center gap-3 mb-10" role="group" aria-label="Filtrer les projets"></div>
+            <div id="projects-grid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-8"></div>
+            <div class="text-center mt-12 reveal-on-scroll">
+                <a href="https://github.com/Alex-Nguyen39" target="_blank" rel="noopener" class="btn-ghost hover-trigger"><i class="fab fa-github" aria-hidden="true"></i> Tous mes dépôts GitHub</a>
+            </div>
+        </div>
+    </section>
+
     <section id="formation" class="py-20 bg-[#050a18]/40 relative">
         <div class="absolute inset-0 pointer-events-none border-2 border-blue-500/20 rounded-3xl pulse-border-blue z-0"></div>
         <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 reveal-on-scroll">
@@ -331,15 +331,34 @@
                     <span class="text-gray-400 text-sm">Mention Bien (2020 – 2023)</span>
                     <p class="text-gray-400 mt-1">Lycée École Libre de Métiers - Marseille</p>
                 </div>
-                <div class="relative pl-8 hover-trigger reveal-on-scroll stagger-2">
-                    <div class="absolute -left-[9px] top-0 w-4 h-4 rounded-full bg-[#050a18] border-2 border-blue-500"></div>
-                    <h3 class="text-xl font-bold text-white">Certifications</h3>
-                    <span class="text-gray-400 text-sm">Cisco · Columbia Plus</span>
-                    <p class="text-gray-400 mt-1">Cisco Cybersecurity Essentials (score 90 %) · Learning AI Through Visualization (Columbia Plus)</p>
-                </div>
             </div>
         </div>
     </section>
+
+    <!-- CERTIFICATIONS : les cartes sont générées depuis src/js/data.js -->
+    <section id="certifications" class="py-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12 reveal-on-scroll">
+                <h2 class="text-3xl md:text-4xl font-bold text-white mb-4"><span class="text-blue-500">#</span> Certifications</h2>
+                <div class="w-24 h-1 bg-gradient-to-r from-blue-600 to-transparent mx-auto rounded-full mb-6"></div>
+                <p class="text-gray-400 max-w-2xl mx-auto">Cliquez sur un certificat pour l'agrandir.</p>
+            </div>
+            <div id="certifications-grid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-8"></div>
+        </div>
+    </section>
+
+    <!-- Fenêtre d'aperçu d'un certificat -->
+    <dialog id="cert-dialog" aria-labelledby="cert-dialog-title">
+        <div class="dialog-bar">
+            <h3 id="cert-dialog-title" class="font-bold text-white"></h3>
+            <button type="button" id="cert-dialog-close" class="dialog-close" aria-label="Fermer"><i class="fas fa-xmark text-xl" aria-hidden="true"></i></button>
+        </div>
+        <img id="cert-dialog-img" src="" alt="">
+        <div class="dialog-bar">
+            <span class="text-sm text-gray-400">Échap pour fermer</span>
+            <a id="cert-dialog-pdf" href="#" target="_blank" rel="noopener" class="btn-primary"><i class="fas fa-file-pdf" aria-hidden="true"></i> Ouvrir le PDF</a>
+        </div>
+    </dialog>
 
     <section id="contact" class="py-20">
         <div class="max-w-4xl mx-auto px-4 text-center hover-trigger reveal-on-scroll">
@@ -353,7 +372,7 @@
                 <a href="https://www.linkedin.com/in/alex-nguyen-32126b290/" target="_blank" aria-label="LinkedIn" class="text-white hover:text-blue-400 transition"><i class="fab fa-linkedin text-3xl"></i></a>
                 <a href="https://github.com/Alex-Nguyen39" target="_blank" aria-label="GitHub" class="text-white hover:text-blue-400 transition"><i class="fab fa-github text-3xl"></i></a>
             </div>
-            <a href="CV-Alex-NGUYEN-Stage-2027.pdf" target="_blank" class="inline-flex items-center gap-2 text-blue-300 hover:text-white border border-blue-600 px-6 py-3 rounded-lg font-semibold hover:bg-blue-900/30 transition hover-trigger"><i class="fas fa-file-pdf"></i> Télécharger mon CV (PDF)</a>
+            <a href="documents/CV-Alex-NGUYEN-Stage-2027.pdf" target="_blank" class="inline-flex items-center gap-2 text-blue-300 hover:text-white border border-blue-600 px-6 py-3 rounded-lg font-semibold hover:bg-blue-900/30 transition hover-trigger"><i class="fas fa-file-pdf"></i> Télécharger mon CV (PDF)</a>
         </div>
     </section>
 
@@ -372,6 +391,10 @@
 
     <a href="#home" id="back-to-top" aria-label="Revenir en haut" class="fixed bottom-8 right-8 bg-blue-700 hover:bg-blue-600 text-white p-3 rounded-lg shadow-lg opacity-0 invisible transition-all duration-300 z-50 flex justify-center items-center hover-trigger js-scrollTo"><i class="fas fa-arrow-up"></i></a>
 
-    <script src="script.js"></script>
+    <!-- Ordre important : données -> sections -> fond -> logique principale -->
+    <script src="src/js/data.js?v=2"></script>
+    <script src="src/js/sections.js?v=2"></script>
+    <script src="src/js/background.js?v=2"></script>
+    <script src="src/js/main.js?v=2"></script>
 </body>
 </html>
